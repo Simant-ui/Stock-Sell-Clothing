@@ -1,7 +1,7 @@
 import { Heart, Sparkles, ShieldCheck, Truck } from "lucide-react";
 import { Breadcrumb } from "@/components/Breadcrumb";
 
-export const metadata = { title: "About Us | Jazz Clothing" };
+export const metadata = { title: "About Us | Stock Sell Clothing" };
 
 const values = [
   { icon: Sparkles, title: "Curated Style", text: "Every piece is hand-picked for graceful silhouettes and modern everyday elegance." },
@@ -16,18 +16,18 @@ export default function AboutPage() {
       <Breadcrumb items={[{ label: "About Us" }]} />
 
       <div className="space-y-4 text-center">
-        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B85C6A]">Our Story</span>
-        <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#633D30]">About Jazz Clothing</h1>
-        <p className="text-sm sm:text-base text-[#3D302B]/90 max-w-2xl mx-auto leading-relaxed">
-          Jazz Clothing is a Kathmandu-based ladies wear boutique offering elevated dresses, co-ord sets,
+        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#292929]">Our Story</span>
+        <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#111111]">About Stock Sell Clothing</h1>
+        <p className="text-sm sm:text-base text-[#171717]/90 max-w-2xl mx-auto leading-relaxed">
+          Stock Sell Clothing is a Kathmandu-based ladies wear boutique offering elevated dresses, co-ord sets,
           tops and bottoms for effortless everyday luxury.
         </p>
       </div>
 
-      <div className="bg-[#FFFCF8] rounded-3xl border border-[#E8D5C4] p-6 sm:p-8 space-y-4 text-sm text-[#3D302B] leading-relaxed">
-        <h2 className="text-xl font-serif font-bold text-[#633D30]">Elegance & Couture</h2>
+      <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E5E5] p-6 sm:p-8 space-y-4 text-sm text-[#171717] leading-relaxed">
+        <h2 className="text-xl font-serif font-bold text-[#111111]">Elegance & Couture</h2>
         <p>
-          We started Jazz Clothing with a simple idea: beautiful, well-made fashion should be easy to
+          We started Stock Sell Clothing with a simple idea: beautiful, well-made fashion should be easy to
           find and easy to buy. From a small collection, we have grown into a store trusted by
           customers across Nepal.
         </p>
@@ -39,12 +39,12 @@ export default function AboutPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         {values.map(({ icon: Icon, title, text }) => (
-          <div key={title} className="p-6 rounded-2xl bg-[#FFFCF8] border border-[#E8D5C4] space-y-2">
-            <div className="w-10 h-10 rounded-full bg-[#F6E3DF] text-[#B85C6A] flex items-center justify-center">
+          <div key={title} className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#E5E5E5] space-y-2">
+            <div className="w-10 h-10 rounded-full bg-[#E8DED2] text-[#292929] flex items-center justify-center">
               <Icon className="w-5 h-5" />
             </div>
-            <h3 className="font-serif font-bold text-[#633D30] text-sm">{title}</h3>
-            <p className="text-xs text-[#7A635A] leading-relaxed">{text}</p>
+            <h3 className="font-serif font-bold text-[#111111] text-sm">{title}</h3>
+            <p className="text-xs text-[#666666] leading-relaxed">{text}</p>
           </div>
         ))}
       </div>

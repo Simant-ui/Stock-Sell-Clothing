@@ -627,7 +627,7 @@ export default function AdminDashboardPage() {
         toast.error("No orders found matching the selected filters to export.");
         return;
       }
-      exportOrdersToExcel(items, "jazz_clothing_orders");
+      exportOrdersToExcel(items, "stock_sell_clothing_orders");
       toast.success(`Exported ${items.length} order${items.length === 1 ? "" : "s"} to Excel!`);
     } catch (err: any) {
       console.error("Export error", err);
@@ -725,7 +725,7 @@ export default function AdminDashboardPage() {
   if (isAuthenticated === null || (loading && isAuthenticated)) {
     return (
       <div className="max-w-md mx-auto px-4 py-24 text-center space-y-4">
-        <div className="w-12 h-12 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center mx-auto animate-bounce">
+        <div className="w-12 h-12 rounded-full bg-[#E8DED2] text-[#111111] flex items-center justify-center mx-auto animate-bounce">
           <Sparkles className="w-6 h-6" />
         </div>
         <p className="text-sm font-semibold text-stone-600 animate-pulse">
@@ -739,13 +739,13 @@ export default function AdminDashboardPage() {
   if (!isAuthenticated) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-        <div className="max-w-md w-full bg-white rounded-3xl border border-pink-200/80 shadow-2xl p-8 sm:p-10 space-y-8">
+        <div className="max-w-md w-full bg-white rounded-3xl border border-[#E5E5E5]/80 shadow-2xl p-8 sm:p-10 space-y-8">
           <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-pink-600 to-rose-400 text-white flex items-center justify-center mx-auto shadow-lg shadow-pink-200">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#111111] to-[#292929] text-white flex items-center justify-center mx-auto shadow-lg shadow-black/10">
               <Lock className="w-7 h-7" />
             </div>
             <h1 className="text-2xl font-serif font-bold text-stone-900 pt-2">
-              Jazz Clothing Super Admin
+              Stock Sell Clothing Super Admin
             </h1>
             <p className="text-xs text-stone-500">
               Enter your master admin credentials configured in your environment.
@@ -770,7 +770,7 @@ export default function AdminDashboardPage() {
                 value={loginEmailInput}
                 onChange={(e) => setLoginEmailInput(e.target.value)}
                 placeholder="santoshkingsahani95@gmail.com"
-                className="w-full px-4 py-3 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-pink-500 transition"
+                className="w-full px-4 py-3 rounded-xl border border-[#E5E5E5] text-sm focus:outline-none focus:ring-2 focus:ring-[#A89B8C] focus:border-[#111111] transition"
               />
             </div>
 
@@ -784,14 +784,14 @@ export default function AdminDashboardPage() {
                 value={loginPasswordInput}
                 onChange={(e) => setLoginPasswordInput(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full px-4 py-3 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-pink-500 transition"
+                className="w-full px-4 py-3 rounded-xl border border-[#E5E5E5] text-sm focus:outline-none focus:ring-2 focus:ring-[#A89B8C] focus:border-[#111111] transition"
               />
             </div>
 
             <button
               type="submit"
               disabled={isLoggingIn}
-              className="w-full py-3.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-semibold text-sm shadow-lg shadow-pink-200 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-xl bg-[#111111] hover:bg-[#292929] text-white font-semibold text-sm shadow-lg shadow-black/10 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
             >
               {isLoggingIn ? (
                 <span>Verifying Credentials...</span>
@@ -804,9 +804,9 @@ export default function AdminDashboardPage() {
             </button>
           </form>
 
-          <div className="pt-4 border-t border-pink-50 text-center">
+          <div className="pt-4 border-t border-[#E5E5E5] text-center">
             <p className="text-[11px] text-stone-400">
-              Credentials are authenticated against <code className="font-mono text-pink-600 bg-pink-50 px-1.5 py-0.5 rounded">ADMIN_EMAIL</code> and <code className="font-mono text-pink-600 bg-pink-50 px-1.5 py-0.5 rounded">ADMIN_PASSWORD</code> in your <code className="font-mono">.env</code> file.
+              Credentials are authenticated against <code className="font-mono text-[#111111] bg-[#F8F5F0] px-1.5 py-0.5 rounded">ADMIN_EMAIL</code> and <code className="font-mono text-[#111111] bg-[#F8F5F0] px-1.5 py-0.5 rounded">ADMIN_PASSWORD</code> in your <code className="font-mono">.env</code> file.
             </p>
           </div>
         </div>
@@ -823,7 +823,7 @@ export default function AdminDashboardPage() {
         const img = p.colors?.[0]?.images?.[0] || "/placeholder-dress.jpg";
         return (
           <div className="flex items-center gap-3 min-w-[220px]">
-            <img src={img} alt={p.name} className="w-11 h-14 rounded-lg object-cover bg-pink-50 border border-pink-100 shrink-0" />
+            <img src={img} alt={p.name} className="w-11 h-14 rounded-lg object-cover bg-[#F8F5F0] border border-[#E5E5E5] shrink-0" />
             <div className="min-w-0">
               <p className="font-serif font-bold text-stone-900 truncate max-w-[260px]">{p.name}</p>
               <p className="text-xs text-stone-500">SKU: {p.sku}</p>
@@ -836,7 +836,7 @@ export default function AdminDashboardPage() {
       key: "category",
       header: "Category",
       render: (p) => (
-        <span className="text-[11px] font-bold uppercase text-pink-600">{p.category?.name || "-"}</span>
+        <span className="text-[11px] font-bold uppercase text-[#111111]">{p.category?.name || "-"}</span>
       ),
     },
     {
@@ -884,7 +884,7 @@ export default function AdminDashboardPage() {
           <Link
             href={`/product/${p.slug}`}
             target="_blank"
-            className="p-2 rounded-lg text-stone-400 hover:text-pink-600 hover:bg-pink-50 transition"
+            className="p-2 rounded-lg text-stone-400 hover:text-[#111111] hover:bg-[#F8F5F0] transition"
             title="View product"
           >
             <Eye className="w-4 h-4" />
@@ -901,7 +901,7 @@ export default function AdminDashboardPage() {
                 setEditingProduct(copy);
               }
             }}
-            className="p-2 rounded-lg text-stone-500 hover:text-pink-600 hover:bg-pink-50 transition cursor-pointer"
+            className="p-2 rounded-lg text-stone-500 hover:text-[#111111] hover:bg-[#F8F5F0] transition cursor-pointer"
             title="Edit product"
           >
             <Pencil className="w-4 h-4" />
@@ -925,9 +925,9 @@ export default function AdminDashboardPage() {
       render: (cat) => (
         <div className="flex items-center gap-3 min-w-[220px]">
           {cat.image ? (
-            <img src={cat.image} alt={cat.name} className="w-11 h-14 rounded-lg object-cover bg-pink-50 border border-pink-100 shrink-0" />
+            <img src={cat.image} alt={cat.name} className="w-11 h-14 rounded-lg object-cover bg-[#F8F5F0] border border-[#E5E5E5] shrink-0" />
           ) : (
-            <div className="w-11 h-14 rounded-lg bg-pink-100 flex items-center justify-center text-pink-400 shrink-0">
+            <div className="w-11 h-14 rounded-lg bg-[#E8DED2] flex items-center justify-center text-[#A89B8C] shrink-0">
               <Layers className="w-5 h-5" />
             </div>
           )}
@@ -942,7 +942,7 @@ export default function AdminDashboardPage() {
       key: "designs",
       header: "Designs",
       render: (cat) => (
-        <span className="text-xs font-semibold text-pink-600">{cat._count?.products ?? 0} attached</span>
+        <span className="text-xs font-semibold text-[#111111]">{cat._count?.products ?? 0} attached</span>
       ),
     },
     ...(["showOnHomepage", "showOnNavbar"] as const).map((field) => ({
@@ -964,14 +964,14 @@ export default function AdminDashboardPage() {
           <Link
             href={`/category/${cat.slug}`}
             target="_blank"
-            className="p-2 rounded-lg text-stone-400 hover:text-pink-600 hover:bg-pink-50 transition"
+            className="p-2 rounded-lg text-stone-400 hover:text-[#111111] hover:bg-[#F8F5F0] transition"
             title="View category page"
           >
             <ExternalLink className="w-4 h-4" />
           </Link>
           <button
             onClick={() => openCategoryModal(cat)}
-            className="p-2 rounded-lg text-stone-500 hover:text-pink-600 hover:bg-pink-50 transition cursor-pointer"
+            className="p-2 rounded-lg text-stone-500 hover:text-[#111111] hover:bg-[#F8F5F0] transition cursor-pointer"
             title="Edit category"
           >
             <Pencil className="w-4 h-4" />
@@ -993,7 +993,7 @@ export default function AdminDashboardPage() {
       key: "orderId",
       header: "Order ID",
       render: (o) => (
-        <Link href={`/admin/orders/${o.orderId}`} className="font-mono font-bold text-pink-600 hover:underline">
+        <Link href={`/admin/orders/${o.orderId}`} className="font-mono font-bold text-[#111111] hover:underline">
           {o.orderId}
         </Link>
       ),
@@ -1014,7 +1014,7 @@ export default function AdminDashboardPage() {
       render: (o) => (
         <a
           href={`tel:${o.phoneNumber}`}
-          className="text-xs font-mono font-medium text-stone-700 hover:text-pink-600 transition inline-flex items-center gap-1.5 whitespace-nowrap"
+          className="text-xs font-mono font-medium text-stone-700 hover:text-[#111111] transition inline-flex items-center gap-1.5 whitespace-nowrap"
         >
           <Phone className="w-3.5 h-3.5 text-stone-400 shrink-0" />
           <span>{o.phoneNumber || "—"}</span>
@@ -1027,7 +1027,7 @@ export default function AdminDashboardPage() {
       render: (o) => (
         <div className="space-y-1 max-w-[220px]">
           <div className="flex items-start gap-1 text-xs text-stone-800">
-            <MapPin className="w-3.5 h-3.5 text-pink-500 shrink-0 mt-0.5" />
+            <MapPin className="w-3.5 h-3.5 text-[#666666] shrink-0 mt-0.5" />
             <span className="line-clamp-2" title={o.deliveryAddress}>
               {o.deliveryAddress || "—"}
             </span>
@@ -1038,7 +1038,7 @@ export default function AdminDashboardPage() {
                 {o.district}
               </span>
             )}
-            <span className="inline-block text-[10px] font-semibold text-pink-700 bg-pink-50 border border-pink-200/70 px-1.5 py-0.5 rounded">
+            <span className="inline-block text-[10px] font-semibold text-[#111111] bg-[#F8F5F0] border border-[#E5E5E5]/70 px-1.5 py-0.5 rounded">
               {o.deliveryArea === "inside_valley"
                 ? "Inside Valley"
                 : o.deliveryArea === "outside_valley"
@@ -1084,7 +1084,7 @@ export default function AdminDashboardPage() {
         <div className="flex items-center justify-end gap-1">
           <Link
             href={`/admin/orders/${o.orderId}`}
-            className="p-2 rounded-lg text-stone-400 hover:text-pink-600 hover:bg-pink-50 transition"
+            className="p-2 rounded-lg text-stone-400 hover:text-[#111111] hover:bg-[#F8F5F0] transition"
             title="View order"
           >
             <Eye className="w-4 h-4" />
@@ -1092,7 +1092,7 @@ export default function AdminDashboardPage() {
           <Link
             href={`/track/${o.orderId}`}
             target="_blank"
-            className="p-2 rounded-lg text-stone-400 hover:text-pink-600 hover:bg-pink-50 transition"
+            className="p-2 rounded-lg text-stone-400 hover:text-[#111111] hover:bg-[#F8F5F0] transition"
             title="Live track (customer view)"
           >
             <ExternalLink className="w-4 h-4" />
@@ -1122,7 +1122,7 @@ export default function AdminDashboardPage() {
           }}
           className="text-left flex items-center gap-2 min-w-[200px] cursor-pointer"
         >
-          {!m.isRead && <span className="w-2 h-2 rounded-full bg-pink-600 shrink-0" />}
+          {!m.isRead && <span className="w-2 h-2 rounded-full bg-[#111111] shrink-0" />}
           <span className={`text-sm text-stone-900 truncate max-w-[320px] ${m.isRead ? "font-medium" : "font-bold"}`}>
             {m.subject}
           </span>
@@ -1155,7 +1155,7 @@ export default function AdminDashboardPage() {
           <button
             onClick={() => handleToggleMessageRead(m.id, !m.isRead)}
             title={m.isRead ? "Mark as unread" : "Mark as read"}
-            className="p-2 rounded-lg text-stone-500 hover:bg-pink-50 hover:text-pink-600 cursor-pointer"
+            className="p-2 rounded-lg text-stone-500 hover:bg-[#F8F5F0] hover:text-[#111111] cursor-pointer"
           >
             {m.isRead ? <Mail className="w-4 h-4" /> : <MailOpen className="w-4 h-4" />}
           </button>
@@ -1184,7 +1184,7 @@ export default function AdminDashboardPage() {
     { label: "Processing", value: String(countOf("processing")), icon: Clock, tint: "bg-amber-50 text-amber-600" },
     { label: "Out for Delivery", value: String(countOf("out_for_delivery")), icon: CheckCircle, tint: "bg-emerald-50 text-emerald-600" },
     { label: "Cancelled Orders", value: String(countOf("cancelled")), icon: AlertCircle, tint: "bg-rose-50 text-rose-600" },
-    { label: "Total Revenue", value: `Rs. ${revenue.toLocaleString()}`, icon: TrendingUp, tint: "bg-pink-50 text-pink-600" },
+    { label: "Total Revenue", value: `Rs. ${revenue.toLocaleString()}`, icon: TrendingUp, tint: "bg-[#F8F5F0] text-[#111111]" },
   ];
 
   return (
@@ -1211,7 +1211,7 @@ export default function AdminDashboardPage() {
                     <Link
             href="/"
             target="_blank"
-            className="px-4 py-2 rounded-lg bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold flex items-center gap-1.5 transition"
+            className="px-4 py-2 rounded-lg bg-[#111111] hover:bg-[#292929] text-white text-xs font-semibold flex items-center gap-1.5 transition"
           >
             <span>Live Store</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -1223,7 +1223,7 @@ export default function AdminDashboardPage() {
           >
             <LogOut className="w-4 h-4" />
           </button>
-          <div className="hidden sm:flex w-9 h-9 rounded-full bg-pink-100 text-pink-700 items-center justify-center font-bold text-sm">
+          <div className="hidden sm:flex w-9 h-9 rounded-full bg-[#E8DED2] text-[#111111] items-center justify-center font-bold text-sm">
             {(adminEmail || "A").charAt(0).toUpperCase()}
           </div>
         </div>
@@ -1259,7 +1259,7 @@ export default function AdminDashboardPage() {
                 </div>
                 <button
                   onClick={() => setActiveTab("orders")}
-                  className="text-xs font-semibold text-pink-600 hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[#111111] hover:underline cursor-pointer"
                 >
                   View all
                 </button>
@@ -1282,7 +1282,7 @@ export default function AdminDashboardPage() {
                     <tbody className="divide-y divide-stone-100">
                       {orders.slice(0, 5).map((o) => (
                         <tr key={o.id}>
-                          <td className="px-6 py-3 font-mono font-bold text-pink-600">{o.orderId}</td>
+                          <td className="px-6 py-3 font-mono font-bold text-[#111111]">{o.orderId}</td>
                           <td className="px-6 py-3 text-stone-700 font-medium">{o.customerName}</td>
                           <td className="px-6 py-3 text-stone-600 text-xs font-mono">{o.phoneNumber || "—"}</td>
                           <td className="px-6 py-3 text-stone-600 text-xs max-w-[180px] truncate" title={`${o.deliveryAddress || ""}${o.district ? ` (${o.district})` : ""}`}>
@@ -1317,7 +1317,7 @@ export default function AdminDashboardPage() {
                   </div>
                   <div className="h-2 rounded-full bg-stone-100 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-pink-500"
+                      className="h-full rounded-full bg-[#111111]"
                       style={{ width: `${orders.length ? (n / orders.length) * 100 : 0}%` }}
                     />
                   </div>
@@ -1337,7 +1337,7 @@ export default function AdminDashboardPage() {
             </p>
             <button
               onClick={() => setEditingProduct(emptyProduct())}
-              className="px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold shadow-md shadow-pink-200 flex items-center gap-1.5 transition cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-[#111111] hover:bg-[#292929] text-white text-xs font-semibold shadow-md shadow-black/10 flex items-center gap-1.5 transition cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add New Product</span>
@@ -1379,8 +1379,8 @@ export default function AdminDashboardPage() {
           {/* Edit Product Modal */}
           {editingProduct && (
             <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-stone-950/70 backdrop-blur-xs">
-              <div className="relative bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl border border-pink-200 space-y-6 max-h-[90vh] overflow-y-auto">
-                <div className="flex items-center justify-between pb-4 border-b border-pink-100">
+              <div className="relative bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl border border-[#E5E5E5] space-y-6 max-h-[90vh] overflow-y-auto">
+                <div className="flex items-center justify-between pb-4 border-b border-[#E5E5E5]">
                   <div>
                     <h2 className="text-xl font-serif font-bold text-stone-900">
                       {editingProduct.id ? "Edit Product" : "Add New Product"}
@@ -1407,7 +1407,7 @@ export default function AdminDashboardPage() {
                       value={editingProduct.name}
                       onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
                       placeholder="Product name"
-                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-pink-200 focus:outline-none focus:border-pink-500"
+                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#E5E5E5] focus:outline-none focus:border-[#111111]"
                     />
 </div>
                     <div className="grid grid-cols-2 gap-3">
@@ -1429,7 +1429,7 @@ export default function AdminDashboardPage() {
                         value={editingProduct.sku}
                         onChange={(e) => setEditingProduct({ ...editingProduct, sku: e.target.value })}
                         placeholder="SKU"
-                        className="w-full px-3 py-2 text-xs rounded-xl border border-pink-200 focus:outline-none"
+                        className="w-full px-3 py-2 text-xs rounded-xl border border-[#E5E5E5] focus:outline-none"
                       />
 </div>
                     </div>
@@ -1441,7 +1441,7 @@ export default function AdminDashboardPage() {
                         value={editingProduct.price}
                         onChange={(e) => setEditingProduct({ ...editingProduct, price: e.target.value })}
                         placeholder="Price"
-                        className="w-full px-3 py-2 text-xs rounded-xl border border-pink-200 focus:outline-none"
+                        className="w-full px-3 py-2 text-xs rounded-xl border border-[#E5E5E5] focus:outline-none"
                       />
 </div>
                       <div>
@@ -1453,7 +1453,7 @@ export default function AdminDashboardPage() {
                           setEditingProduct({ ...editingProduct, offerPrice: e.target.value === "" ? null : e.target.value })
                         }
                         placeholder="Offer price"
-                        className="w-full px-3 py-2 text-xs rounded-xl border border-pink-200 focus:outline-none"
+                        className="w-full px-3 py-2 text-xs rounded-xl border border-[#E5E5E5] focus:outline-none"
                       />
 </div>
                     </div>
@@ -1464,7 +1464,7 @@ export default function AdminDashboardPage() {
                       value={editingProduct.description || ""}
                       onChange={(e) => setEditingProduct({ ...editingProduct, description: e.target.value })}
                       placeholder="Description"
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-pink-200 focus:outline-none"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#E5E5E5] focus:outline-none"
                     />
 </div>
                   </div>
@@ -1497,7 +1497,7 @@ export default function AdminDashboardPage() {
                     {editingProduct.colors?.map((color: any, cIdx: number) => (
                       <div
                         key={cIdx}
-                        className="p-4 rounded-2xl border border-pink-200 bg-stone-50/50 space-y-3"
+                        className="p-4 rounded-2xl border border-[#E5E5E5] bg-stone-50/50 space-y-3"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div className="flex items-center gap-2 min-w-0 flex-1">
@@ -1506,7 +1506,7 @@ export default function AdminDashboardPage() {
                               value={color.name}
                               onChange={(e) => updateColor(cIdx, { name: e.target.value })}
                               placeholder="Variant name"
-                              className="min-w-0 flex-1 max-w-[220px] px-3 py-1.5 text-sm font-bold rounded-lg border border-pink-200 bg-white focus:outline-none focus:border-pink-500"
+                              className="min-w-0 flex-1 max-w-[220px] px-3 py-1.5 text-sm font-bold rounded-lg border border-[#E5E5E5] bg-white focus:outline-none focus:border-[#111111]"
                             />
                             <label className="flex items-center gap-1.5 text-[11px] font-semibold text-stone-600 whitespace-nowrap">
                               Stock
@@ -1515,11 +1515,11 @@ export default function AdminDashboardPage() {
                                 min={0}
                                 value={color.quantity ?? 0}
                                 onChange={(e) => updateColor(cIdx, { quantity: e.target.value })}
-                                className="w-20 px-2 py-1.5 text-xs rounded-lg border border-pink-200 bg-white focus:outline-none focus:border-pink-500"
+                                className="w-20 px-2 py-1.5 text-xs rounded-lg border border-[#E5E5E5] bg-white focus:outline-none focus:border-[#111111]"
                               />
                             </label>
                             {cIdx === 0 && (
-                              <span className="text-[10px] font-bold uppercase tracking-wide bg-pink-600 text-white px-2 py-0.5 rounded-full whitespace-nowrap">
+                              <span className="text-[10px] font-bold uppercase tracking-wide bg-[#111111] text-white px-2 py-0.5 rounded-full whitespace-nowrap">
                                 Default Variant
                               </span>
                             )}
@@ -1529,7 +1529,7 @@ export default function AdminDashboardPage() {
                             <button
                               disabled={cIdx === 0}
                               onClick={() => moveColor(cIdx, "up")}
-                              className="p-1.5 rounded-lg border border-stone-200 bg-white hover:bg-pink-50 disabled:opacity-30 cursor-pointer"
+                              className="p-1.5 rounded-lg border border-stone-200 bg-white hover:bg-[#F8F5F0] disabled:opacity-30 cursor-pointer"
                               title="Move Up"
                             >
                               <ChevronUp className="w-4 h-4" />
@@ -1537,7 +1537,7 @@ export default function AdminDashboardPage() {
                             <button
                               disabled={cIdx === editingProduct.colors.length - 1}
                               onClick={() => moveColor(cIdx, "down")}
-                              className="p-1.5 rounded-lg border border-stone-200 bg-white hover:bg-pink-50 disabled:opacity-30 cursor-pointer"
+                              className="p-1.5 rounded-lg border border-stone-200 bg-white hover:bg-[#F8F5F0] disabled:opacity-30 cursor-pointer"
                               title="Move Down"
                             >
                               <ChevronDown className="w-4 h-4" />
@@ -1562,7 +1562,7 @@ export default function AdminDashboardPage() {
                             {color.images?.map((img: string, iIdx: number) => (
                               <div
                                 key={iIdx}
-                                className="relative w-20 h-24 rounded-xl overflow-hidden border border-pink-200 bg-white group shadow-2xs"
+                                className="relative w-20 h-24 rounded-xl overflow-hidden border border-[#E5E5E5] bg-white group shadow-2xs"
                               >
                                 <img
                                   src={img}
@@ -1618,7 +1618,7 @@ export default function AdminDashboardPage() {
                               uploadTarget.current = { color: cIdx };
                               addImagesInputRef.current?.click();
                             }}
-                            className="px-3 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-600 border border-pink-200 text-xs font-bold flex items-center gap-1.5 disabled:opacity-60 cursor-pointer"
+                            className="px-3 py-2 rounded-xl bg-[#F8F5F0] hover:bg-[#E8DED2] text-[#111111] border border-[#E5E5E5] text-xs font-bold flex items-center gap-1.5 disabled:opacity-60 cursor-pointer"
                           >
                             <Upload className="w-3.5 h-3.5" />
                             {uploadingColor === cIdx ? "Uploading..." : "Upload images"}
@@ -1629,14 +1629,14 @@ export default function AdminDashboardPage() {
 
                     <button
                       onClick={addColor}
-                      className="w-full py-3 rounded-2xl border-2 border-dashed border-pink-300 text-pink-600 hover:bg-pink-50 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full py-3 rounded-2xl border-2 border-dashed border-[#A89B8C] text-[#111111] hover:bg-[#F8F5F0] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Plus className="w-4 h-4" /> Add Variant
                     </button>
                   </div>
                 </div>
 
-                <div className="flex justify-end gap-3 pt-4 border-t border-pink-100">
+                <div className="flex justify-end gap-3 pt-4 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => setEditingProduct(null)}
                     className="px-5 py-2.5 rounded-xl border border-stone-200 text-stone-600 text-xs font-semibold cursor-pointer"
@@ -1645,7 +1645,7 @@ export default function AdminDashboardPage() {
                   </button>
                   <button
                     onClick={handleSaveProduct}
-                    className="px-6 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold shadow-md shadow-pink-200 flex items-center gap-1.5 cursor-pointer"
+                    className="px-6 py-2.5 rounded-xl bg-[#111111] hover:bg-[#292929] text-white text-xs font-bold shadow-md shadow-black/10 flex items-center gap-1.5 cursor-pointer"
                   >
                     <Save className="w-4 h-4" /> {editingProduct.id ? "Save Changes" : "Create Product"}
                   </button>
@@ -1659,7 +1659,7 @@ export default function AdminDashboardPage() {
       {/* ===================== TAB 2: CATEGORIES ===================== */}
       {activeTab === "categories" && (
         <div className="space-y-6">
-          <div className="bg-white rounded-3xl border border-pink-100 shadow-sm overflow-hidden p-6 sm:p-8 space-y-6">
+          <div className="bg-white rounded-3xl border border-[#E5E5E5] shadow-sm overflow-hidden p-6 sm:p-8 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h2 className="text-xl font-serif font-bold text-stone-900">
@@ -1671,7 +1671,7 @@ export default function AdminDashboardPage() {
               </div>
               <button
                 onClick={() => openCategoryModal()}
-                className="px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold shadow-md shadow-pink-200 flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[#111111] hover:bg-[#292929] text-white text-xs font-semibold shadow-md shadow-black/10 flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Category</span>
@@ -1698,8 +1698,8 @@ export default function AdminDashboardPage() {
           {/* Add Category Modal */}
           {showNewCategoryModal && (
             <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-stone-950/70 backdrop-blur-xs">
-              <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-pink-200 space-y-6">
-                <div className="flex items-center justify-between pb-3 border-b border-pink-100">
+              <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-[#E5E5E5] space-y-6">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                   <h2 className="text-lg font-serif font-bold text-stone-900">
                     {editingCategoryId ? "Edit Category" : "Add New Category"}
                   </h2>
@@ -1727,7 +1727,7 @@ export default function AdminDashboardPage() {
                         setNewCategoryForm({ ...newCategoryForm, name: e.target.value })
                       }
                       placeholder="e.g. Silk Sarees & Lehengas"
-                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-pink-200 focus:outline-none focus:border-pink-500"
+                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#E5E5E5] focus:outline-none focus:border-[#111111]"
                     />
                   </div>
 
@@ -1742,7 +1742,7 @@ export default function AdminDashboardPage() {
                         setNewCategoryForm({ ...newCategoryForm, slug: e.target.value })
                       }
                       placeholder="e.g. silk-sarees"
-                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-pink-200 focus:outline-none"
+                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-[#E5E5E5] focus:outline-none"
                     />
                   </div>
 
@@ -1770,7 +1770,7 @@ export default function AdminDashboardPage() {
                     />
                   </div>
 
-                  <div className="flex justify-end gap-2 pt-3 border-t border-pink-50">
+                  <div className="flex justify-end gap-2 pt-3 border-t border-[#E5E5E5]">
                     <button
                       type="button"
                       onClick={() => {
@@ -1783,7 +1783,7 @@ export default function AdminDashboardPage() {
                     </button>
                     <button
                       type="submit"
-                      className="px-5 py-2 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold shadow-md shadow-pink-200 cursor-pointer"
+                      className="px-5 py-2 rounded-xl bg-[#111111] hover:bg-[#292929] text-white text-xs font-bold shadow-md shadow-black/10 cursor-pointer"
                     >
                       {editingCategoryId ? "Save Changes" : "Create Category"}
                     </button>
@@ -1798,8 +1798,8 @@ export default function AdminDashboardPage() {
       {/* ===================== TAB 3: HOMEPAGE SECTIONS CURATION ===================== */}
       {activeTab === "sections" && (
         <div className="space-y-6">
-          <div className="bg-white rounded-3xl border border-pink-100 shadow-sm p-6 sm:p-8 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-pink-100 gap-4">
+          <div className="bg-white rounded-3xl border border-[#E5E5E5] shadow-sm p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E5E5E5] gap-4">
               <div>
                 <h2 className="text-xl font-serif font-bold text-stone-900">
                   Homepage Curated Sections
@@ -1812,7 +1812,7 @@ export default function AdminDashboardPage() {
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setShowNewSectionModal(true)}
-                  className="px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold shadow-md shadow-pink-200 flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-[#111111] hover:bg-[#292929] text-white text-xs font-semibold shadow-md shadow-black/10 flex items-center gap-1.5 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Create Section</span>
@@ -1823,7 +1823,7 @@ export default function AdminDashboardPage() {
             {/* List of sections */}
             {homepageSections.length === 0 ? (
               <div className="py-12 text-center text-stone-500 space-y-2">
-                <LayoutTemplate className="w-10 h-10 text-pink-300 mx-auto" />
+                <LayoutTemplate className="w-10 h-10 text-[#A89B8C] mx-auto" />
                 <p className="text-sm font-medium">No homepage sections created yet.</p>
                 <p className="text-xs text-stone-400">Click &ldquo;Create Section&rdquo; to add your first curated section.</p>
               </div>
@@ -1832,12 +1832,12 @@ export default function AdminDashboardPage() {
                 {homepageSections.map((sec, secIdx) => (
                   <div
                     key={secIdx}
-                    className="p-5 sm:p-6 rounded-2xl border-2 border-pink-100 bg-stone-50/40 space-y-4 shadow-2xs"
+                    className="p-5 sm:p-6 rounded-2xl border-2 border-[#E5E5E5] bg-stone-50/40 space-y-4 shadow-2xs"
                   >
                     {/* Section Header */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-pink-100">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E5E5E5]">
                       <div className="flex items-center gap-3">
-                        <span className="w-7 h-7 rounded-xl bg-pink-600 text-white text-xs font-bold flex items-center justify-center shadow-xs">
+                        <span className="w-7 h-7 rounded-xl bg-[#111111] text-white text-xs font-bold flex items-center justify-center shadow-xs">
                           {secIdx + 1}
                         </span>
                         <div>
@@ -1855,7 +1855,7 @@ export default function AdminDashboardPage() {
                         <button
                           disabled={secIdx === 0}
                           onClick={() => handleMoveSection(secIdx, "up")}
-                          className="p-1.5 rounded-lg border border-stone-200 bg-white hover:bg-pink-50 disabled:opacity-30 cursor-pointer"
+                          className="p-1.5 rounded-lg border border-stone-200 bg-white hover:bg-[#F8F5F0] disabled:opacity-30 cursor-pointer"
                           title="Move Section Up"
                         >
                           <ChevronUp className="w-4 h-4" />
@@ -1863,14 +1863,14 @@ export default function AdminDashboardPage() {
                         <button
                           disabled={secIdx === homepageSections.length - 1}
                           onClick={() => handleMoveSection(secIdx, "down")}
-                          className="p-1.5 rounded-lg border border-stone-200 bg-white hover:bg-pink-50 disabled:opacity-30 cursor-pointer"
+                          className="p-1.5 rounded-lg border border-stone-200 bg-white hover:bg-[#F8F5F0] disabled:opacity-30 cursor-pointer"
                           title="Move Section Down"
                         >
                           <ChevronDown className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => setActiveSectionForProductPick(secIdx)}
-                          className="px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 text-xs font-bold border border-pink-200 flex items-center gap-1 cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl bg-[#F8F5F0] hover:bg-[#E8DED2] text-[#111111] text-xs font-bold border border-[#E5E5E5] flex items-center gap-1 cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" /> Add Products
                         </button>
@@ -1886,7 +1886,7 @@ export default function AdminDashboardPage() {
 
                     {/* Products in this section (ordered) */}
                     {sec.productIds.length === 0 ? (
-                      <div className="py-6 text-center text-xs text-stone-400 bg-white rounded-xl border border-dashed border-pink-200">
+                      <div className="py-6 text-center text-xs text-stone-400 bg-white rounded-xl border border-dashed border-[#E5E5E5]">
                         No products added yet. Click &ldquo;+ Add Products&rdquo; above to pick items for this section.
                       </div>
                     ) : (
@@ -1900,10 +1900,10 @@ export default function AdminDashboardPage() {
                           return (
                             <div
                               key={pid}
-                              className="relative bg-white rounded-xl border border-pink-200 p-2.5 space-y-2 shadow-2xs group flex flex-col justify-between"
+                              className="relative bg-white rounded-xl border border-[#E5E5E5] p-2.5 space-y-2 shadow-2xs group flex flex-col justify-between"
                             >
                               <div className="space-y-1.5">
-                                <div className="relative aspect-[3/4] rounded-lg overflow-hidden bg-pink-50 border border-stone-100">
+                                <div className="relative aspect-[3/4] rounded-lg overflow-hidden bg-[#F8F5F0] border border-stone-100">
                                   <img
                                     src={img}
                                     alt={prod.name}
@@ -1916,7 +1916,7 @@ export default function AdminDashboardPage() {
                                 <h4 className="text-[11px] font-semibold text-stone-900 truncate">
                                   {prod.name}
                                 </h4>
-                                <p className="text-[10px] text-pink-600 font-bold">
+                                <p className="text-[10px] text-[#111111] font-bold">
                                   Rs. {Number(prod.price).toLocaleString()}
                                 </p>
                               </div>
@@ -1927,7 +1927,7 @@ export default function AdminDashboardPage() {
                                   <button
                                     disabled={pIdx === 0}
                                     onClick={() => handleMoveProductInSection(secIdx, pIdx, "left")}
-                                    className="p-1 rounded bg-stone-100 hover:bg-pink-100 text-stone-700 disabled:opacity-30 cursor-pointer text-[10px]"
+                                    className="p-1 rounded bg-stone-100 hover:bg-[#E8DED2] text-stone-700 disabled:opacity-30 cursor-pointer text-[10px]"
                                     title="Move Left (earlier)"
                                   >
                                     ◀
@@ -1935,7 +1935,7 @@ export default function AdminDashboardPage() {
                                   <button
                                     disabled={pIdx === sec.productIds.length - 1}
                                     onClick={() => handleMoveProductInSection(secIdx, pIdx, "right")}
-                                    className="p-1 rounded bg-stone-100 hover:bg-pink-100 text-stone-700 disabled:opacity-30 cursor-pointer text-[10px]"
+                                    className="p-1 rounded bg-stone-100 hover:bg-[#E8DED2] text-stone-700 disabled:opacity-30 cursor-pointer text-[10px]"
                                     title="Move Right (later)"
                                   >
                                     ▶
@@ -1963,8 +1963,8 @@ export default function AdminDashboardPage() {
           {/* Add Products to Section Modal */}
           {activeSectionForProductPick !== null && (
             <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-stone-950/70 backdrop-blur-xs">
-              <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-pink-200 space-y-6 max-h-[85vh] overflow-y-auto flex flex-col">
-                <div className="flex items-center justify-between pb-3 border-b border-pink-100">
+              <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-[#E5E5E5] space-y-6 max-h-[85vh] overflow-y-auto flex flex-col">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                   <div>
                     <h2 className="text-lg font-serif font-bold text-stone-900">
                       Add Products to &ldquo;{homepageSections[activeSectionForProductPick]?.sectionName}&rdquo;
@@ -1990,7 +1990,7 @@ export default function AdminDashboardPage() {
                     value={productPickerSearch}
                     onChange={(e) => setProductPickerSearch(e.target.value)}
                     placeholder="Search catalog by title, SKU, or category..."
-                    className="w-full px-4 py-2.5 rounded-xl border border-pink-200 text-xs focus:outline-none focus:border-pink-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#E5E5E5] text-xs focus:outline-none focus:border-[#111111]"
                   />
                 </div>
 
@@ -2005,13 +2005,13 @@ export default function AdminDashboardPage() {
                       return (
                         <div
                           key={p.id}
-                          className="flex items-center justify-between p-3 rounded-xl border border-pink-100 bg-stone-50/50 gap-3"
+                          className="flex items-center justify-between p-3 rounded-xl border border-[#E5E5E5] bg-stone-50/50 gap-3"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <img
                               src={img}
                               alt={p.name}
-                              className="w-12 h-14 rounded-lg object-cover bg-pink-50 border border-stone-200 shrink-0"
+                              className="w-12 h-14 rounded-lg object-cover bg-[#F8F5F0] border border-stone-200 shrink-0"
                             />
                             <div className="min-w-0">
                               <h4 className="text-xs font-bold text-stone-900 truncate">
@@ -2020,7 +2020,7 @@ export default function AdminDashboardPage() {
                               <p className="text-[10px] text-stone-500">
                                 {p.category?.name || "Couture"} • SKU: {p.sku}
                               </p>
-                              <p className="text-xs font-semibold text-pink-600 mt-0.5">
+                              <p className="text-xs font-semibold text-[#111111] mt-0.5">
                                 Rs. {Number(p.price).toLocaleString()}
                               </p>
                             </div>
@@ -2040,7 +2040,7 @@ export default function AdminDashboardPage() {
                               onClick={() =>
                                 handleAddProductToSection(activeSectionForProductPick, p.id)
                               }
-                              className="px-3 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold shadow-xs shrink-0 cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg bg-[#111111] hover:bg-[#292929] text-white text-xs font-semibold shadow-xs shrink-0 cursor-pointer"
                             >
                               + Add
                             </button>
@@ -2051,7 +2051,7 @@ export default function AdminDashboardPage() {
                   <div className="col-span-full">
                     {pickerTable.hasMore && (
                       <div ref={setPickerSentinel} className="flex justify-center py-4">
-                        <div className="w-6 h-6 rounded-full border-2 border-pink-200 border-t-pink-600 animate-spin" />
+                        <div className="w-6 h-6 rounded-full border-2 border-[#E5E5E5] border-t-[#111111] animate-spin" />
                       </div>
                     )}
                     {!pickerTable.loading && pickerTable.rows.length === 0 && (
@@ -2059,13 +2059,13 @@ export default function AdminDashboardPage() {
                     )}
                     {pickerTable.loading && pickerTable.rows.length === 0 && (
                       <div className="flex justify-center py-8">
-                        <div className="w-6 h-6 rounded-full border-2 border-pink-200 border-t-pink-600 animate-spin" />
+                        <div className="w-6 h-6 rounded-full border-2 border-[#E5E5E5] border-t-[#111111] animate-spin" />
                       </div>
                     )}
                   </div>
                 </div>
 
-                <div className="flex justify-end pt-3 border-t border-pink-100">
+                <div className="flex justify-end pt-3 border-t border-[#E5E5E5]">
                   <button
                     onClick={() => {
                       setActiveSectionForProductPick(null);
@@ -2083,8 +2083,8 @@ export default function AdminDashboardPage() {
           {/* Create New Section Modal */}
           {showNewSectionModal && (
             <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-stone-950/70 backdrop-blur-xs">
-              <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-pink-200 space-y-5">
-                <div className="flex items-center justify-between pb-3 border-b border-pink-100">
+              <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-[#E5E5E5] space-y-5">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
                   <h2 className="text-lg font-serif font-bold text-stone-900">
                     Create Homepage Section
                   </h2>
@@ -2107,11 +2107,11 @@ export default function AdminDashboardPage() {
                       value={newSectionName}
                       onChange={(e) => setNewSectionName(e.target.value)}
                       placeholder="e.g. Featured Collection, New Arrivals, Festive Glow"
-                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-pink-200 focus:outline-none focus:border-pink-500"
+                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#E5E5E5] focus:outline-none focus:border-[#111111]"
                     />
                   </div>
 
-                  <div className="flex justify-end gap-2 pt-2 border-t border-pink-50">
+                  <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
                     <button
                       type="button"
                       onClick={() => setShowNewSectionModal(false)}
@@ -2121,7 +2121,7 @@ export default function AdminDashboardPage() {
                     </button>
                     <button
                       type="submit"
-                      className="px-5 py-2 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold shadow-md shadow-pink-200 cursor-pointer"
+                      className="px-5 py-2 rounded-xl bg-[#111111] hover:bg-[#292929] text-white text-xs font-bold shadow-md shadow-black/10 cursor-pointer"
                     >
                       Create Section
                     </button>
@@ -2217,7 +2217,7 @@ export default function AdminDashboardPage() {
                 type="button"
                 onClick={orderTable.loadMore}
                 disabled={orderTable.loading}
-                className="text-pink-600 hover:underline font-semibold"
+                className="text-[#111111] hover:underline font-semibold"
               >
                 {orderTable.loading ? "Loading..." : "Load next batch"}
               </button>
@@ -2266,7 +2266,7 @@ export default function AdminDashboardPage() {
                   <p className="text-sm text-stone-700 whitespace-pre-wrap">{m.message}</p>
                   <a
                     href={`mailto:${m.email}?subject=Re: ${encodeURIComponent(m.subject)}`}
-                    className="inline-block text-xs font-semibold text-pink-600 hover:underline"
+                    className="inline-block text-xs font-semibold text-[#111111] hover:underline"
                   >
                     Reply by email
                   </a>
@@ -2295,8 +2295,8 @@ export default function AdminDashboardPage() {
 
       {/* ===================== TAB 5: SETTINGS ===================== */}
       {activeTab === "settings" && settings && (
-        <div className="w-full bg-white rounded-3xl border border-pink-100 shadow-sm overflow-hidden">
-          <div className="flex gap-2 border-b border-pink-100 overflow-x-auto px-4 pt-3">
+        <div className="w-full bg-white rounded-3xl border border-[#E5E5E5] shadow-sm overflow-hidden">
+          <div className="flex gap-2 border-b border-[#E5E5E5] overflow-x-auto px-4 pt-3">
             {(
               [
                 ["delivery", "Delivery Charges"],
@@ -2309,7 +2309,7 @@ export default function AdminDashboardPage() {
                 onClick={() => setSettingsTab(id)}
                 className={`px-5 py-3 rounded-t-xl text-sm font-semibold transition border-b-2 cursor-pointer whitespace-nowrap ${
                   settingsTab === id
-                    ? "border-pink-600 text-pink-600 bg-pink-50/50"
+                    ? "border-[#111111] text-[#111111] bg-[#F8F5F0]/50"
                     : "border-transparent text-stone-600 hover:text-stone-900"
                 }`}
               >
@@ -2330,12 +2330,12 @@ export default function AdminDashboardPage() {
                   value={districtSearch}
                   onChange={(e) => setDistrictSearch(e.target.value)}
                   placeholder="Search district..."
-                  className="w-full sm:w-72 px-4 py-2.5 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-100"
+                  className="w-full sm:w-72 px-4 py-2.5 rounded-xl border border-[#E5E5E5] text-sm focus:outline-none focus:ring-2 focus:ring-[#E8DED2]"
                 />
                 <p className="text-xs text-stone-500">
                   Districts with no price set are charged Rs. 0. Turn Enabled off to hide a district from the store. COD controls whether Cash on Delivery is offered there.
                 </p>
-                <div className="rounded-2xl border border-pink-100 divide-y divide-pink-50 max-h-[28rem] overflow-y-auto">
+                <div className="rounded-2xl border border-[#E5E5E5] divide-y divide-[#E5E5E5] max-h-[28rem] overflow-y-auto">
                   {NEPAL_DISTRICTS.filter((d) =>
                     d.toLowerCase().includes(districtSearch.trim().toLowerCase())
                   ).map((d) => {
@@ -2358,7 +2358,7 @@ export default function AdminDashboardPage() {
                               min={0}
                               value={rate.charge}
                               onChange={(e) => update({ charge: Math.max(0, Number(e.target.value)) })}
-                              className="w-24 px-3 py-1.5 rounded-lg border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-100"
+                              className="w-24 px-3 py-1.5 rounded-lg border border-[#E5E5E5] text-sm focus:outline-none focus:ring-2 focus:ring-[#E8DED2]"
                             />
                           </div>
                           <label className={`flex items-center gap-1.5 text-xs ${rate.enabled ? "text-stone-600" : "text-stone-300"}`}>
@@ -2378,7 +2378,7 @@ export default function AdminDashboardPage() {
                   onClick={() =>
                     handleSaveSettings({ districtCharges: settings.districtCharges ?? {} }, "Delivery charges saved!")
                   }
-                  className="px-6 py-3 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-semibold text-xs shadow-md shadow-pink-200 flex items-center gap-1.5 cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-[#111111] hover:bg-[#292929] text-white font-semibold text-xs shadow-md shadow-black/10 flex items-center gap-1.5 cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   <span>Save Delivery Charges</span>
@@ -2394,7 +2394,7 @@ export default function AdminDashboardPage() {
                     Credentials are verified by generating a Rs. 1 test QR, and are only saved if Fonepay accepts them.
                   </p>
                 </div>
-                <div className="flex items-center justify-between gap-4 rounded-2xl border border-pink-100 bg-pink-50/40 px-4 py-3">
+                <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#E5E5E5] bg-[#F8F5F0]/40 px-4 py-3">
                   <div>
                     <p className="text-sm font-semibold text-stone-900">Enable Fonepay payments</p>
                     <p className="text-xs text-stone-500">
@@ -2429,7 +2429,7 @@ export default function AdminDashboardPage() {
                             fonepayConfig: { ...settings.fonepayConfig, [key]: e.target.value },
                           })
                         }
-                        className="w-full px-4 py-2.5 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-100"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E5E5E5] text-sm focus:outline-none focus:ring-2 focus:ring-[#E8DED2]"
                       />
                     </div>
                   ))}
@@ -2441,7 +2441,7 @@ export default function AdminDashboardPage() {
                     await handleSaveSettings({ fonepayConfig: settings.fonepayConfig }, "Fonepay verified (Rs. 1 test QR generated) and saved!");
                     setVerifyingFonepay(false);
                   }}
-                  className="px-6 py-3 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-semibold text-xs shadow-md shadow-pink-200 flex items-center gap-1.5 cursor-pointer disabled:opacity-70 disabled:cursor-wait"
+                  className="px-6 py-3 rounded-xl bg-[#111111] hover:bg-[#292929] text-white font-semibold text-xs shadow-md shadow-black/10 flex items-center gap-1.5 cursor-pointer disabled:opacity-70 disabled:cursor-wait"
                 >
                   <Save className="w-4 h-4" />
                   <span>{verifyingFonepay ? "Verifying with Fonepay..." : "Verify & Save Fonepay Settings"}</span>
@@ -2464,7 +2464,7 @@ export default function AdminDashboardPage() {
                       ["port", "Port", "number", "587"],
                       ["user", "Username", "text", ""],
                       ["pass", "Password", "password", ""],
-                      ["fromEmail", "From Email", "text", "no-reply@jazzclothing.com"],
+                      ["fromEmail", "From Email", "text", "no-reply@stocksellclothing.com"],
                       ["adminEmail", "Admin Email (receives messages)", "text", "santoshkingsahani95@gmail.com"],
                     ] as const
                   ).map(([key, label, type, placeholder]) => (
@@ -2480,14 +2480,14 @@ export default function AdminDashboardPage() {
                             smtpConfig: { ...settings.smtpConfig, [key]: e.target.value },
                           })
                         }
-                        className="w-full px-4 py-2.5 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-100"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E5E5E5] text-sm focus:outline-none focus:ring-2 focus:ring-[#E8DED2]"
                       />
                     </div>
                   ))}
                 </div>
                 <button
                   onClick={() => handleSaveSettings({ smtpConfig: settings.smtpConfig }, "SMTP settings saved!")}
-                  className="px-6 py-3 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-semibold text-xs shadow-md shadow-pink-200 flex items-center gap-1.5 cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-[#111111] hover:bg-[#292929] text-white font-semibold text-xs shadow-md shadow-black/10 flex items-center gap-1.5 cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   <span>Save SMTP Settings</span>

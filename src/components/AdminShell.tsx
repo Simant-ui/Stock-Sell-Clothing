@@ -61,9 +61,9 @@ export function AdminShell({ activeTab, onSelect, counts = {}, adminEmail, onLog
     <div className="px-4 h-16 flex items-center justify-between gap-3 border-b border-stone-100">
       <Link href="/admin" className="flex items-center min-w-0">
         {!collapsed ? (
-          <p className="font-serif font-bold text-xl text-stone-900 truncate tracking-tight">Jazz Clothing</p>
+          <p className="font-serif font-bold text-xl text-stone-900 truncate tracking-tight">Stock Sell Clothing</p>
         ) : (
-          <p className="font-serif font-bold text-lg text-pink-600">DH</p>
+          <p className="font-serif font-bold text-lg text-[#111111]">DH</p>
         )}
       </Link>
       <button
@@ -79,7 +79,7 @@ export function AdminShell({ activeTab, onSelect, counts = {}, adminEmail, onLog
       <div className="hidden lg:block px-3 pt-3">
         <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm">
           <Store className="w-4 h-4 text-stone-500 shrink-0" />
-          <span className="truncate font-medium text-stone-800">Jazz Clothing Couture</span>
+          <span className="truncate font-medium text-stone-800">Stock Sell Clothing Couture</span>
         </div>
       </div>
     )}
@@ -97,7 +97,7 @@ export function AdminShell({ activeTab, onSelect, counts = {}, adminEmail, onLog
               collapsed ? "lg:justify-center lg:px-0" : ""
             } ${
               active
-                ? "bg-pink-50 text-pink-700"
+                ? "bg-[#F8F5F0] text-[#111111]"
                 : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
             }`}
           >
@@ -106,7 +106,7 @@ export function AdminShell({ activeTab, onSelect, counts = {}, adminEmail, onLog
             {item.count !== null && item.count > 0 && (
               <span
                 className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${collapsed ? "lg:hidden" : ""} ${
-                  active ? "bg-pink-600 text-white" : "bg-stone-100 text-stone-600"
+                  active ? "bg-[#111111] text-white" : "bg-stone-100 text-stone-600"
                 }`}
               >
                 {item.count}
@@ -118,7 +118,7 @@ export function AdminShell({ activeTab, onSelect, counts = {}, adminEmail, onLog
     </nav>
 
     <div className="hidden lg:flex items-center gap-3 p-3 border-t border-stone-100">
-      <div className="w-9 h-9 rounded-full bg-pink-100 text-pink-700 flex items-center justify-center font-bold text-sm shrink-0">
+      <div className="w-9 h-9 rounded-full bg-[#E8DED2] text-[#111111] flex items-center justify-center font-bold text-sm shrink-0">
         {(adminEmail || "A").charAt(0).toUpperCase()}
       </div>
       {!collapsed && (

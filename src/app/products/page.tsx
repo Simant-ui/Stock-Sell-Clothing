@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: "Shop All Styles & Search Catalog | Jazz Clothing",
+  title: "Shop All Styles & Search Catalog | Stock Sell Clothing",
   description:
     "Explore our complete couture catalog. Filter dresses, co-ords, tops, and trousers by category and price range.",
 };

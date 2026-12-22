@@ -40,7 +40,7 @@ export function ScrollSentinel({
   if (!hasMore) return null;
   return (
     <div ref={sentinelRef} className="flex justify-center py-6" aria-label="Loading more">
-      <div className="w-6 h-6 rounded-full border-2 border-pink-200 border-t-pink-600 animate-spin" />
+      <div className="w-6 h-6 rounded-full border-2 border-[#E5E5E5] border-t-[#111111] animate-spin" />
     </div>
   );
 }

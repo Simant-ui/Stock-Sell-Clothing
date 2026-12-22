@@ -281,21 +281,21 @@ export function DateRangePicker({
         stagedStart && effectiveEnd && iso > stagedStart && iso < effectiveEnd;
       const isToday = iso === todayStr;
 
-      let cellStyle = "text-stone-700 hover:bg-pink-50 hover:text-pink-600";
+      let cellStyle = "text-stone-700 hover:bg-[#F8F5F0] hover:text-[#111111]";
       let containerStyle = "";
 
       if (isStart && isEnd) {
-        cellStyle = "bg-gradient-to-r from-pink-600 to-rose-500 text-white font-bold shadow-md shadow-pink-200";
+        cellStyle = "bg-gradient-to-r from-[#111111] to-[#292929] text-white font-bold shadow-md shadow-black/10";
         containerStyle = "rounded-full";
       } else if (isStart) {
-        cellStyle = "bg-gradient-to-r from-pink-600 to-rose-500 text-white font-bold rounded-full shadow-md shadow-pink-200 z-10";
-        containerStyle = effectiveEnd ? "bg-pink-100/60 rounded-l-full" : "rounded-full";
+        cellStyle = "bg-gradient-to-r from-[#111111] to-[#292929] text-white font-bold rounded-full shadow-md shadow-black/10 z-10";
+        containerStyle = effectiveEnd ? "bg-[#E8DED2]/60 rounded-l-full" : "rounded-full";
       } else if (isEnd) {
-        cellStyle = "bg-gradient-to-r from-pink-600 to-rose-500 text-white font-bold rounded-full shadow-md shadow-pink-200 z-10";
-        containerStyle = stagedStart ? "bg-pink-100/60 rounded-r-full" : "rounded-full";
+        cellStyle = "bg-gradient-to-r from-[#111111] to-[#292929] text-white font-bold rounded-full shadow-md shadow-black/10 z-10";
+        containerStyle = stagedStart ? "bg-[#E8DED2]/60 rounded-r-full" : "rounded-full";
       } else if (isInRange) {
-        cellStyle = "text-pink-900 font-semibold";
-        containerStyle = "bg-pink-100/60";
+        cellStyle = "text-[#171717] font-semibold";
+        containerStyle = "bg-[#E8DED2]/60";
       }
 
       days.push(
@@ -310,7 +310,7 @@ export function DateRangePicker({
               if (stagedStart && !stagedEnd) setHoveredDate(iso);
             }}
             className={`w-8 h-8 rounded-full flex items-center justify-center text-xs transition-all ${cellStyle} ${
-              isToday && !isStart && !isEnd ? "border border-pink-400 font-semibold text-pink-600" : ""
+              isToday && !isStart && !isEnd ? "border border-[#A89B8C] font-semibold text-[#111111]" : ""
             }`}
           >
             {day}
@@ -394,15 +394,15 @@ export function DateRangePicker({
         onClick={() => setOpen((prev) => !prev)}
         className={`group flex items-center gap-2.5 px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border transition-all duration-150 select-none shadow-2xs ${
           hasValue
-            ? "bg-pink-50/70 border-pink-300 text-pink-700 font-medium hover:bg-pink-50"
-            : "bg-white border-stone-200 text-stone-700 hover:border-pink-200 hover:bg-stone-50/70"
+            ? "bg-[#F8F5F0]/70 border-[#A89B8C] text-[#111111] font-medium hover:bg-[#F8F5F0]"
+            : "bg-white border-stone-200 text-stone-700 hover:border-[#A89B8C] hover:bg-stone-50/70"
         } ${buttonClassName}`}
         aria-expanded={open}
         aria-haspopup="dialog"
       >
         <CalendarIcon
           className={`w-4 h-4 shrink-0 transition-colors ${
-            hasValue ? "text-pink-600" : "text-stone-400 group-hover:text-pink-500"
+            hasValue ? "text-[#111111]" : "text-stone-400 group-hover:text-[#666666]"
           }`}
         />
         <span className="truncate max-w-[230px]">{displayText}</span>
@@ -410,7 +410,7 @@ export function DateRangePicker({
         {hasValue && (
           <span
             onClick={handleClear}
-            className="ml-1 p-0.5 rounded-md text-pink-400 hover:text-pink-700 hover:bg-pink-100/80 transition cursor-pointer"
+            className="ml-1 p-0.5 rounded-md text-[#A89B8C] hover:text-[#292929] hover:bg-[#E8DED2]/80 transition cursor-pointer"
             title="Clear date range"
             role="button"
             aria-label="Clear date range"
@@ -446,7 +446,7 @@ export function DateRangePicker({
                       key={preset.key}
                       type="button"
                       onClick={() => handlePreset(preset.key as any)}
-                      className="w-full text-left px-3 py-1.5 text-xs rounded-xl font-medium text-stone-600 hover:text-pink-600 hover:bg-pink-50 transition"
+                      className="w-full text-left px-3 py-1.5 text-xs rounded-xl font-medium text-stone-600 hover:text-[#111111] hover:bg-[#F8F5F0] transition"
                     >
                       {preset.label}
                     </button>
@@ -480,7 +480,7 @@ export function DateRangePicker({
                 <div className="text-xs text-stone-500 font-medium">
                   {stagedStart ? (
                     <div className="flex items-center gap-2">
-                      <span className="inline-block w-2 h-2 rounded-full bg-pink-500" />
+                      <span className="inline-block w-2 h-2 rounded-full bg-[#111111]" />
                       <span>
                         <strong className="text-stone-800">{formatDateDisplay(stagedStart)}</strong>
                         {stagedEnd && stagedEnd !== stagedStart && (
@@ -508,7 +508,7 @@ export function DateRangePicker({
                     type="button"
                     onClick={handleApply}
                     disabled={!stagedStart}
-                    className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-pink-600 to-rose-500 hover:from-pink-500 hover:to-rose-400 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl shadow-md shadow-pink-200 transition-all active:scale-95 cursor-pointer"
+                    className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#111111] to-[#292929] hover:from-[#292929] hover:to-[#111111] disabled:opacity-50 disabled:cursor-not-allowed rounded-xl shadow-md shadow-black/10 transition-all active:scale-95 cursor-pointer"
                   >
                     <Check className="w-3.5 h-3.5" />
                     <span>Apply Filter</span>

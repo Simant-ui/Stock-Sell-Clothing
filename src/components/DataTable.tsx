@@ -72,7 +72,7 @@ export function DataTable<T>({
                 const expanded = renderExpanded?.(row);
                 return (
                   <Fragment key={rowKey(row)}>
-                    <tr className="hover:bg-pink-50/30 transition">
+                    <tr className="hover:bg-[#F8F5F0]/30 transition">
                       {columns.map((c) => (
                         <td key={c.key} className={`px-5 py-3.5 align-middle ${c.className || ""}`}>
                           {c.render(row)}
@@ -80,7 +80,7 @@ export function DataTable<T>({
                       ))}
                     </tr>
                     {expanded && (
-                      <tr className="bg-pink-50/30">
+                      <tr className="bg-[#F8F5F0]/30">
                         <td colSpan={columns.length} className="px-5 py-4">
                           {expanded}
                         </td>
@@ -95,7 +95,7 @@ export function DataTable<T>({
       </div>
       {(hasMore || loading) && (
         <div ref={setNode} className="flex justify-center py-5">
-          <div className="w-6 h-6 rounded-full border-2 border-pink-200 border-t-pink-600 animate-spin" />
+          <div className="w-6 h-6 rounded-full border-2 border-[#E5E5E5] border-t-[#111111] animate-spin" />
         </div>
       )}
     </div>
@@ -119,7 +119,7 @@ export function TableSearch({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-white border border-stone-200 focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-100"
+        className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-white border border-stone-200 focus:outline-none focus:border-[#111111] focus:ring-2 focus:ring-[#E8DED2]"
       />
     </div>
   );

@@ -89,7 +89,7 @@ export default function AdminOrderDetailPage({ params }: { params: Promise<{ ord
   if (!authed || (!order && !error)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-stone-50">
-        <Loader2 className="w-6 h-6 animate-spin text-pink-600" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#111111]" />
       </div>
     );
   }
@@ -98,7 +98,7 @@ export default function AdminOrderDetailPage({ params }: { params: Promise<{ ord
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-stone-50">
         <p className="text-sm text-stone-600">{error}</p>
-        <Link href="/admin?tab=orders" className="text-sm font-semibold text-pink-600 hover:underline">
+        <Link href="/admin?tab=orders" className="text-sm font-semibold text-[#111111] hover:underline">
           Back to admin
         </Link>
       </div>
@@ -129,7 +129,7 @@ export default function AdminOrderDetailPage({ params }: { params: Promise<{ ord
             </Link>
             <div className="min-w-0">
               <h1 className="font-serif font-bold text-stone-900 truncate">
-                Order <span className="font-mono text-pink-600">{order.orderId}</span>
+                Order <span className="font-mono text-[#111111]">{order.orderId}</span>
               </h1>
               <p className="text-[11px] text-stone-500 flex items-center gap-1">
                 <Calendar className="w-3 h-3" />
@@ -140,7 +140,7 @@ export default function AdminOrderDetailPage({ params }: { params: Promise<{ ord
           <Link
             href={`/track/${order.orderId}`}
             target="_blank"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-pink-600 hover:underline shrink-0"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#111111] hover:underline shrink-0"
           >
             Customer view <ExternalLink className="w-3.5 h-3.5" />
           </Link>
@@ -158,7 +158,7 @@ export default function AdminOrderDetailPage({ params }: { params: Promise<{ ord
                 <li key={idx} className="px-6 py-4 flex items-center gap-4">
                   {i.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={i.image} alt={i.productName} className="w-14 h-[72px] rounded-lg object-cover border border-pink-100 bg-pink-50 shrink-0" />
+                    <img src={i.image} alt={i.productName} className="w-14 h-[72px] rounded-lg object-cover border border-[#E5E5E5] bg-[#F8F5F0] shrink-0" />
                   ) : (
                     <div className="w-14 h-[72px] rounded-lg bg-stone-100 shrink-0" />
                   )}
@@ -197,7 +197,7 @@ export default function AdminOrderDetailPage({ params }: { params: Promise<{ ord
           {order.specialRequest && (
             <section className="bg-white rounded-2xl border border-stone-200 p-6">
               <h2 className="font-serif font-bold text-stone-900 flex items-center gap-2 mb-2">
-                <StickyNote className="w-4 h-4 text-pink-500" /> Special Request
+                <StickyNote className="w-4 h-4 text-[#666666]" /> Special Request
               </h2>
               <p className="text-sm text-stone-700 whitespace-pre-wrap">{order.specialRequest}</p>
             </section>
@@ -227,19 +227,19 @@ export default function AdminOrderDetailPage({ params }: { params: Promise<{ ord
             <h2 className="font-serif font-bold text-stone-900">Customer</h2>
             <p className="font-semibold text-stone-900">{order.customerName}</p>
             <p className="flex items-center gap-2 text-stone-600">
-              <Phone className="w-4 h-4 text-pink-500" />
+              <Phone className="w-4 h-4 text-[#666666]" />
               <a href={`tel:${order.phoneNumber}`} className="hover:underline">{order.phoneNumber}</a>
             </p>
             <p className="flex items-center gap-2 text-stone-600 break-all">
-              <Mail className="w-4 h-4 text-pink-500 shrink-0" />
+              <Mail className="w-4 h-4 text-[#666666] shrink-0" />
               <a href={`mailto:${order.email}`} className="hover:underline">{order.email}</a>
             </p>
             <p className="flex items-start gap-2 text-stone-600">
-              <MapPin className="w-4 h-4 text-pink-500 shrink-0 mt-0.5" />
+              <MapPin className="w-4 h-4 text-[#666666] shrink-0 mt-0.5" />
               <span>
                 {order.deliveryAddress}
                 {(order as any).district && (
-                  <span className="block text-xs font-semibold text-pink-600 mt-1">
+                  <span className="block text-xs font-semibold text-[#111111] mt-1">
                     District: {(order as any).district} • {order.deliveryArea === "inside_valley" ? "Inside Valley" : "Outside Valley"}
                   </span>
                 )}
@@ -250,7 +250,7 @@ export default function AdminOrderDetailPage({ params }: { params: Promise<{ ord
           <section className="bg-white rounded-2xl border border-stone-200 p-6 space-y-2 text-sm">
             <h2 className="font-serif font-bold text-stone-900">Payment</h2>
             <p className="flex items-center gap-2 text-stone-600">
-              <CreditCard className="w-4 h-4 text-pink-500" />
+              <CreditCard className="w-4 h-4 text-[#666666]" />
               <span className="uppercase font-semibold">{order.paymentMethod.replace(/_/g, " ")}</span>
             </p>
           </section>

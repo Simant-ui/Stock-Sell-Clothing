@@ -156,9 +156,9 @@ export function ProductsListingClient({
     <div className="space-y-6">
       {/* Category Filter */}
       <div className="space-y-3">
-        <label className="text-xs font-bold uppercase tracking-wider text-[#633D30] flex items-center justify-between">
+        <label className="text-xs font-bold uppercase tracking-wider text-[#111111] flex items-center justify-between">
           <span>Categories</span>
-          <Tag className="w-3.5 h-3.5 text-[#C87980]" />
+          <Tag className="w-3.5 h-3.5 text-[#111111]" />
         </label>
 
         <div className="space-y-1">
@@ -175,8 +175,8 @@ export function ProductsListingClient({
                 }}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
                   isSelected
-                    ? "bg-[#C87980] text-white shadow-2xs font-semibold"
-                    : "text-[#3D302B] hover:bg-[#F6E3DF]/70 hover:text-[#633D30]"
+                    ? "bg-[#111111] text-white shadow-2xs font-semibold"
+                    : "text-[#171717] hover:bg-[#E8DED2]/70 hover:text-[#111111]"
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -187,7 +187,7 @@ export function ProductsListingClient({
                   className={`text-[11px] px-2 py-0.5 rounded-full ${
                     isSelected
                       ? "bg-white/20 text-white"
-                      : "bg-[#F6E3DF] text-[#7A635A]"
+                      : "bg-[#E8DED2] text-[#666666]"
                   }`}
                 >
                   {cat.count}
@@ -199,21 +199,21 @@ export function ProductsListingClient({
       </div>
 
       {/* Price Range Filter */}
-      <div className="space-y-4 pt-5 border-t border-[#E8D5C4]">
+      <div className="space-y-4 pt-5 border-t border-[#E5E5E5]">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-bold uppercase tracking-wider text-[#633D30]">
+          <label className="text-xs font-bold uppercase tracking-wider text-[#111111]">
             Price Range
           </label>
-          <span className="text-xs font-semibold text-[#B85C6A]">
+          <span className="text-xs font-semibold text-[#292929]">
             Rs. {minPrice.toLocaleString()} - Rs. {maxPrice.toLocaleString()}
           </span>
         </div>
 
         {/* Price Range Slider */}
         <div className="relative h-5 mt-2 mx-1">
-          <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-1 rounded-full bg-[#E8D5C4]" />
+          <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-1 rounded-full bg-[#E5E5E5]" />
           <div
-            className="absolute top-1/2 -translate-y-1/2 h-1 rounded-full bg-[#C87980]"
+            className="absolute top-1/2 -translate-y-1/2 h-1 rounded-full bg-[#111111]"
             style={{
               left: `${((minPrice - minCatalogPrice) / Math.max(1, maxCatalogPrice - minCatalogPrice)) * 100}%`,
               right: `${100 - ((maxPrice - minCatalogPrice) / Math.max(1, maxCatalogPrice - minCatalogPrice)) * 100}%`,
@@ -227,7 +227,7 @@ export function ProductsListingClient({
             step={100}
             value={minPrice}
             onChange={(e) => setMinPrice(Math.min(Number(e.target.value), maxPrice))}
-            className="absolute inset-0 w-full h-5 appearance-none bg-transparent pointer-events-none focus:outline-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#FFFCF8] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#B85C6A] [&::-webkit-slider-thumb]:shadow [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[#FFFCF8] [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#B85C6A] [&::-moz-range-thumb]:cursor-pointer"
+            className="absolute inset-0 w-full h-5 appearance-none bg-transparent pointer-events-none focus:outline-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#FFFFFF] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#292929] [&::-webkit-slider-thumb]:shadow [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[#FFFFFF] [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#292929] [&::-moz-range-thumb]:cursor-pointer"
           />
           <input
             type="range"
@@ -237,7 +237,7 @@ export function ProductsListingClient({
             step={100}
             value={maxPrice}
             onChange={(e) => setMaxPrice(Math.max(Number(e.target.value), minPrice))}
-            className="absolute inset-0 w-full h-5 appearance-none bg-transparent pointer-events-none focus:outline-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#FFFCF8] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#B85C6A] [&::-webkit-slider-thumb]:shadow [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[#FFFCF8] [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#B85C6A] [&::-moz-range-thumb]:cursor-pointer"
+            className="absolute inset-0 w-full h-5 appearance-none bg-transparent pointer-events-none focus:outline-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#FFFFFF] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#292929] [&::-webkit-slider-thumb]:shadow [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[#FFFFFF] [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#292929] [&::-moz-range-thumb]:cursor-pointer"
           />
         </div>
       </div>
@@ -266,17 +266,17 @@ export function ProductsListingClient({
       <div className="flex flex-col lg:flex-row gap-8 items-start">
         {/* ===================== DESKTOP LEFT SIDEBAR: FILTERS ===================== */}
         <aside className="hidden lg:block w-72 shrink-0">
-          <div className="bg-[#FFFCF8] rounded-3xl border border-[#E8D5C4] p-6 shadow-2xs space-y-6 sticky top-24">
+          <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E5E5] p-6 shadow-2xs space-y-6 sticky top-24">
             {/* Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#E8D5C4]">
+            <div className="flex items-center justify-between pb-4 border-b border-[#E5E5E5]">
               <div className="flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-[#B85C6A]" />
-                <h3 className="font-serif font-bold text-[#633D30] text-base">Filters</h3>
+                <SlidersHorizontal className="w-4 h-4 text-[#292929]" />
+                <h3 className="font-serif font-bold text-[#111111] text-base">Filters</h3>
               </div>
               {isFiltered && (
                 <button
                   onClick={handleResetFilters}
-                  className="text-xs font-semibold text-[#B85C6A] hover:text-[#633D30] flex items-center gap-1 transition"
+                  className="text-xs font-semibold text-[#292929] hover:text-[#111111] flex items-center gap-1 transition"
                 >
                   <RotateCcw className="w-3 h-3" /> Reset
                 </button>
@@ -294,30 +294,30 @@ export function ProductsListingClient({
             {/* Backdrop */}
             <div
               onClick={() => setIsMobileFilterOpen(false)}
-              className="fixed inset-0 bg-[#3D302B]/45 backdrop-blur-xs transition-opacity"
+              className="fixed inset-0 bg-[#171717]/45 backdrop-blur-xs transition-opacity"
             />
 
             {/* Slide-in Panel */}
-            <div className="relative w-full max-w-xs sm:max-w-sm bg-[#FFF8F0] h-full shadow-2xl p-6 overflow-y-auto flex flex-col justify-between z-10 animate-in slide-in-from-right duration-300 border-l border-[#E8D5C4]">
+            <div className="relative w-full max-w-xs sm:max-w-sm bg-[#F8F5F0] h-full shadow-2xl p-6 overflow-y-auto flex flex-col justify-between z-10 animate-in slide-in-from-right duration-300 border-l border-[#E5E5E5]">
               <div className="space-y-6">
                 {/* Drawer Header */}
-                <div className="flex items-center justify-between pb-4 border-b border-[#E8D5C4]">
+                <div className="flex items-center justify-between pb-4 border-b border-[#E5E5E5]">
                   <div className="flex items-center gap-2">
-                    <SlidersHorizontal className="w-4 h-4 text-[#B85C6A]" />
-                    <h3 className="font-serif font-bold text-[#633D30] text-lg">Filters</h3>
+                    <SlidersHorizontal className="w-4 h-4 text-[#292929]" />
+                    <h3 className="font-serif font-bold text-[#111111] text-lg">Filters</h3>
                   </div>
                   <div className="flex items-center gap-3">
                     {isFiltered && (
                       <button
                         onClick={handleResetFilters}
-                        className="text-xs font-semibold text-[#B85C6A] hover:text-[#633D30] flex items-center gap-1"
+                        className="text-xs font-semibold text-[#292929] hover:text-[#111111] flex items-center gap-1"
                       >
                         <RotateCcw className="w-3 h-3" /> Reset
                       </button>
                     )}
                     <button
                       onClick={() => setIsMobileFilterOpen(false)}
-                      className="p-1.5 text-[#7A635A] hover:text-[#633D30] rounded-full hover:bg-[#F6E3DF]"
+                      className="p-1.5 text-[#666666] hover:text-[#111111] rounded-full hover:bg-[#E8DED2]"
                     >
                       <X className="w-5 h-5" />
                     </button>
@@ -329,11 +329,11 @@ export function ProductsListingClient({
               </div>
 
               {/* Bottom Apply Button */}
-              <div className="pt-6 border-t border-[#E8D5C4] mt-6">
+              <div className="pt-6 border-t border-[#E5E5E5] mt-6">
                 <button
                   type="button"
                   onClick={() => setIsMobileFilterOpen(false)}
-                  className="w-full py-3 bg-[#C87980] hover:bg-[#B85C6A] text-white rounded-2xl font-medium text-sm shadow-xs active:scale-95 transition"
+                  className="w-full py-3 bg-[#111111] hover:bg-[#292929] text-white rounded-2xl font-medium text-sm shadow-xs active:scale-95 transition"
                 >
                   Apply Filters ({filteredProducts.length} Results)
                 </button>
@@ -345,22 +345,22 @@ export function ProductsListingClient({
         {/* ===================== RIGHT SIDE: SEARCH BAR, SORT & PRODUCTS ===================== */}
         <main className="flex-1 min-w-0 w-full space-y-6">
           {/* Top Search & Sort Controls Bar */}
-          <div className="bg-[#FFFCF8] rounded-3xl p-4 sm:p-5 border border-[#E8D5C4] shadow-2xs space-y-4">
+          <div className="bg-[#FFFFFF] rounded-3xl p-4 sm:p-5 border border-[#E5E5E5] shadow-2xs space-y-4">
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               {/* Search Bar */}
               <div className="relative flex-1 min-w-0">
-                <Search className="w-4 h-4 text-[#C87980] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#111111] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search dresses, co-ords, tops, styles..."
-                  className="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-[#FFF8F0] border border-[#E8D5C4] focus:bg-[#FFFCF8] focus:border-[#B85C6A] focus:ring-2 focus:ring-[#F6E3DF] text-xs sm:text-sm text-[#3D302B] placeholder-[#7A635A]/60 transition"
+                  className="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-[#F8F5F0] border border-[#E5E5E5] focus:bg-[#FFFFFF] focus:border-[#292929] focus:ring-2 focus:ring-[#E8DED2] text-xs sm:text-sm text-[#171717] placeholder-[#666666]/60 transition"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery("")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7A635A] hover:text-[#633D30] p-0.5 rounded-full"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666666] hover:text-[#111111] p-0.5 rounded-full"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -373,12 +373,12 @@ export function ProductsListingClient({
                 <button
                   type="button"
                   onClick={() => setIsMobileFilterOpen(true)}
-                  className="lg:hidden flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-[#F6E3DF] hover:bg-[#E8D5C4]/70 text-[#633D30] border border-[#C87980]/60 text-xs font-medium shadow-2xs transition"
+                  className="lg:hidden flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-[#E8DED2] hover:bg-[#E5E5E5]/70 text-[#111111] border border-[#111111]/60 text-xs font-medium shadow-2xs transition"
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5" />
                   <span>Filters</span>
                   {selectedCategory !== "all" && (
-                    <span className="w-2 h-2 rounded-full bg-[#B85C6A]" />
+                    <span className="w-2 h-2 rounded-full bg-[#292929]" />
                   )}
                 </button>
 
@@ -387,7 +387,7 @@ export function ProductsListingClient({
                   value={sortOption}
                   onChange={setSortOption}
                   className="min-w-44"
-                  buttonClassName="bg-[#FFF8F0] hover:bg-[#F6E3DF]/60 border-[#E8D5C4] text-xs font-medium py-2.5 px-3.5 rounded-2xl"
+                  buttonClassName="bg-[#F8F5F0] hover:bg-[#E8DED2]/60 border-[#E5E5E5] text-xs font-medium py-2.5 px-3.5 rounded-2xl"
                   options={[
                     { value: "recommended", label: "Recommended" },
                     { value: "a-z", label: "A to Z" },
@@ -413,21 +413,21 @@ export function ProductsListingClient({
             </>
           ) : (
             /* Empty State */
-            <div className="bg-[#FFFCF8] rounded-3xl border border-[#E8D5C4] p-12 text-center space-y-4 shadow-2xs">
-              <div className="w-16 h-16 rounded-full bg-[#F6E3DF] text-[#C87980] flex items-center justify-center mx-auto">
+            <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E5E5] p-12 text-center space-y-4 shadow-2xs">
+              <div className="w-16 h-16 rounded-full bg-[#E8DED2] text-[#111111] flex items-center justify-center mx-auto">
                 <Sparkles className="w-8 h-8" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-lg font-serif font-bold text-[#633D30]">
+                <h3 className="text-lg font-serif font-bold text-[#111111]">
                   No styles match your filters
                 </h3>
-                <p className="text-xs sm:text-sm text-[#7A635A] max-w-sm mx-auto">
+                <p className="text-xs sm:text-sm text-[#666666] max-w-sm mx-auto">
                   Try adjusting your search terms or expanding your price range to discover our luxury collection.
                 </p>
               </div>
               <button
                 onClick={handleResetFilters}
-                className="px-6 py-2.5 rounded-full bg-[#C87980] hover:bg-[#B85C6A] text-white text-xs font-medium shadow-2xs transition"
+                className="px-6 py-2.5 rounded-full bg-[#111111] hover:bg-[#292929] text-white text-xs font-medium shadow-2xs transition"
               >
                 Reset All Filters
               </button>

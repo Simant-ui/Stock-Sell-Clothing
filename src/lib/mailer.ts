@@ -30,7 +30,7 @@ export async function sendMail(
     auth: cfg.user ? { user: cfg.user, pass: cfg.pass } : undefined,
   });
   await transporter.sendMail({
-    from: `"Jazz Clothing" <${cfg.fromEmail || cfg.user}>`,
+    from: `"Stock Sell Clothing" <${cfg.fromEmail || cfg.user}>`,
     ...opts,
   });
 }
@@ -81,8 +81,8 @@ export async function sendOrderConfirmation(order: OrderEmailData) {
 <p style="text-align:right;font-size:14px">Subtotal: ${money(order.subtotal)}<br/>Delivery: ${money(order.deliveryCharge)}<br/><b style="font-size:16px">Total: ${money(order.total)}</b></p>
 <p style="font-size:14px"><b>Payment:</b> ${escapeHtml(order.paymentMethod === "fonepay" ? "Fonepay" : "Cash on Delivery")}<br/><b>Deliver to:</b> ${escapeHtml(order.deliveryAddress)}</p>
 <p style="text-align:center;margin:28px 0"><a href="${trackUrl}" style="background:#db2777;color:#fff;text-decoration:none;padding:12px 28px;border-radius:999px;font-weight:bold">Track Order</a></p>
-<p style="font-size:12px;color:#888">Jazz Clothing Team</p>
+<p style="font-size:12px;color:#888">Stock Sell Clothing Team</p>
 </div>`;
 
-  await sendMail(cfg, { to: order.email, subject: `Order confirmed #${order.orderId} - Jazz Clothing`, html });
+  await sendMail(cfg, { to: order.email, subject: `Order confirmed #${order.orderId} - Stock Sell Clothing`, html });
 }

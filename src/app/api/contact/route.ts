@@ -42,12 +42,12 @@ export async function POST(req: Request) {
         }
         await sendMail(cfg, {
           to: email,
-          subject: "Thank you for contacting Jazz Clothing",
+          subject: "Thank you for contacting Stock Sell Clothing",
           html: `<p>Hi ${escapeHtml(name)},</p>
-<p>Thank you for contacting Jazz Clothing. We have received your message and our team will get back to you shortly.</p>
+<p>Thank you for contacting Stock Sell Clothing. We have received your message and our team will get back to you shortly.</p>
 <p><b>Your message:</b></p>
 <p style="white-space:pre-wrap">${escapeHtml(message)}</p>
-<p>Warm regards,<br/>Jazz Clothing Team</p>`,
+<p>Warm regards,<br/>Stock Sell Clothing Team</p>`,
         });
       }
     } catch (mailError) {

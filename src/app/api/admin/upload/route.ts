@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 
 async function uploadToCloudinary(file: File, cloudName: string, apiKey: string, apiSecret: string) {
   const timestamp = Math.floor(Date.now() / 1000).toString();
-  const folder = "jazz-clothing";
+  const folder = "stock-sell-clothing";
   const paramsToSign = `folder=${folder}&timestamp=${timestamp}${apiSecret}`;
   const signature = createHash("sha1").update(paramsToSign).digest("hex");
 

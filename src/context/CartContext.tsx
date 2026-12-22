@@ -36,7 +36,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setMounted(true);
-    const saved = localStorage.getItem("jazzclothing_cart");
+    const saved = localStorage.getItem("stocksellclothing_cart");
     if (saved) {
       try {
         setCart(JSON.parse(saved));
@@ -48,7 +48,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (mounted) {
-      localStorage.setItem("jazzclothing_cart", JSON.stringify(cart));
+      localStorage.setItem("stocksellclothing_cart", JSON.stringify(cart));
     }
   }, [cart, mounted]);
 

@@ -23,14 +23,14 @@ export default async function OrderTrackDetailPage({ params, searchParams }: Pag
   if (!order) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-4">
-        <h1 className="text-2xl font-serif font-bold text-[#633D30]">Order Not Found</h1>
-        <p className="text-sm text-[#7A635A]">
-          We could not locate an order matching ID <span className="font-mono font-bold text-[#B85C6A]">{orderId}</span>. Please verify your 6-character order code and try again.
+        <h1 className="text-2xl font-serif font-bold text-[#111111]">Order Not Found</h1>
+        <p className="text-sm text-[#666666]">
+          We could not locate an order matching ID <span className="font-mono font-bold text-[#292929]">{orderId}</span>. Please verify your 6-character order code and try again.
         </p>
         <div className="pt-4">
           <Link
             href="/track"
-            className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#C87980] text-white font-medium text-xs hover:bg-[#B85C6A] transition"
+            className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#111111] text-white font-medium text-xs hover:bg-[#292929] transition"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Search Another Order
           </Link>

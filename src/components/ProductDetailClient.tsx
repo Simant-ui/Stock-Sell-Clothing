@@ -108,9 +108,9 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left Side: Images for selected color (constrained to 500x500px max) */}
         <div className="lg:col-span-6 flex flex-col items-center lg:items-start space-y-4 w-full">
-          <div className="relative w-full max-w-[500px] h-[360px] sm:h-[440px] lg:h-[500px] max-h-[500px] rounded-3xl overflow-hidden bg-[#F6E3DF]/60 border border-[#E8D5C4] shadow-sm">
+          <div className="relative w-full max-w-[500px] h-[360px] sm:h-[440px] lg:h-[500px] max-h-[500px] rounded-3xl overflow-hidden bg-[#E8DED2]/60 border border-[#E5E5E5] shadow-sm">
             {hasDiscount && (
-              <span className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#B85C6A] text-white shadow-xs">
+              <span className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#292929] text-white shadow-xs">
                 {discountPercent}% OFF
               </span>
             )}
@@ -130,8 +130,8 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
                   onClick={() => setActiveImageIndex(idx)}
                   className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${
                     activeImageIndex === idx
-                      ? "border-[#B85C6A] ring-2 ring-[#F6E3DF] scale-102"
-                      : "border-[#E8D5C4] hover:border-[#C87980] opacity-80 hover:opacity-100"
+                      ? "border-[#292929] ring-2 ring-[#E8DED2] scale-102"
+                      : "border-[#E5E5E5] hover:border-[#111111] opacity-80 hover:opacity-100"
                   }`}
                 >
                   <img
@@ -149,28 +149,28 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
         <div className="lg:col-span-6 space-y-6 lg:sticky lg:top-24">
           <div>
             {product.category && (
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B85C6A]">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#292929]">
                 {product.category.name}
               </span>
             )}
-            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#633D30] mt-1">
+            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#111111] mt-1">
               {product.name}
             </h1>
-            <p className="text-xs text-[#7A635A] mt-1">SKU: {product.sku}</p>
+            <p className="text-xs text-[#666666] mt-1">SKU: {product.sku}</p>
           </div>
 
           {/* Pricing */}
-          <div className="flex items-baseline gap-3 p-4 rounded-2xl bg-[#F6E3DF]/60 border border-[#E8D5C4]">
-            <span className="text-2xl sm:text-3xl font-semibold text-[#B85C6A]">
+          <div className="flex items-baseline gap-3 p-4 rounded-2xl bg-[#E8DED2]/60 border border-[#E5E5E5]">
+            <span className="text-2xl sm:text-3xl font-semibold text-[#292929]">
               Rs. {currentPrice.toLocaleString()}
             </span>
             {hasDiscount && (
-              <span className="text-base text-[#7A635A] font-normal line-through decoration-[#C87980]">
+              <span className="text-base text-[#666666] font-normal line-through decoration-[#111111]">
                 Rs. {regularPrice.toLocaleString()}
               </span>
             )}
             {hasDiscount && (
-              <span className="ml-auto text-xs font-semibold text-[#633D30] bg-[#FFFCF8] border border-[#E8D5C4] px-2.5 py-1 rounded-full">
+              <span className="ml-auto text-xs font-semibold text-[#111111] bg-[#FFFFFF] border border-[#E5E5E5] px-2.5 py-1 rounded-full">
                 Save Rs. {(regularPrice - (offerPrice || 0)).toLocaleString()}
               </span>
             )}
@@ -180,11 +180,11 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
           {colors.length > 0 && (
             <div className="space-y-3">
               <div className="flex items-center justify-between text-sm">
-                <span className="font-medium text-[#633D30]">
+                <span className="font-medium text-[#111111]">
                   Select Variant:{" "}
-                  <span className="text-[#B85C6A] font-semibold">{activeColor?.name}</span>
+                  <span className="text-[#292929] font-semibold">{activeColor?.name}</span>
                 </span>
-                <span className="text-xs text-[#7A635A]">{colors.length} options</span>
+                <span className="text-xs text-[#666666]">{colors.length} options</span>
               </div>
 
               <div className="flex flex-wrap gap-2.5">
@@ -197,15 +197,15 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
                       onClick={() => handleSelectColor(idx)}
                       className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border transition-all ${
                         isSelected
-                          ? "bg-[#F6E3DF] border-[#B85C6A] text-[#633D30] ring-2 ring-[#E8D5C4]/70"
-                          : "bg-[#FFFCF8] border-[#E8D5C4] text-[#3D302B] hover:border-[#C87980]"
+                          ? "bg-[#E8DED2] border-[#292929] text-[#111111] ring-2 ring-[#E5E5E5]/70"
+                          : "bg-[#FFFFFF] border-[#E5E5E5] text-[#171717] hover:border-[#111111]"
                       }`}
                     >
                       <span>{c.name}</span>
                       {Number(c.quantity ?? product.quantity) <= 0 && (
                         <span className="text-[10px] text-[#B84A52]">Sold out</span>
                       )}
-                      {isSelected && <Check className="w-3.5 h-3.5 text-[#B85C6A] ml-1" />}
+                      {isSelected && <Check className="w-3.5 h-3.5 text-[#292929] ml-1" />}
                     </button>
                   );
                 })}
@@ -215,24 +215,24 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
 
           {/* Quantity Selector */}
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-[#633D30]">Quantity</label>
+            <label className="text-xs font-semibold text-[#111111]">Quantity</label>
             <div className="flex items-center gap-3">
-              <div className="flex items-center border border-[#E8D5C4] rounded-xl bg-[#FFFCF8] p-1">
+              <div className="flex items-center border border-[#E5E5E5] rounded-xl bg-[#FFFFFF] p-1">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="p-2 text-[#633D30] hover:text-[#B85C6A] transition rounded-lg hover:bg-[#F6E3DF]"
+                  className="p-2 text-[#111111] hover:text-[#292929] transition rounded-lg hover:bg-[#E8DED2]"
                   aria-label="Decrease quantity"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
-                <span className="px-4 text-sm font-semibold text-[#3D302B] min-w-10 text-center">
+                <span className="px-4 text-sm font-semibold text-[#171717] min-w-10 text-center">
                   {quantity}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.min(Math.max(stock, 1), q + 1))}
-                  className="p-2 text-[#633D30] hover:text-[#B85C6A] transition rounded-lg hover:bg-[#F6E3DF]"
+                  className="p-2 text-[#111111] hover:text-[#292929] transition rounded-lg hover:bg-[#E8DED2]"
                   aria-label="Increase quantity"
                 >
                   <Plus className="w-4 h-4" />
@@ -254,8 +254,8 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
             <button
               onClick={handleAddToCart}
               disabled={outOfStock}
-              className={`disabled:opacity-50 disabled:cursor-not-allowed w-full py-3.5 px-6 rounded-2xl bg-[#C87980] hover:bg-[#B85C6A] text-white font-medium text-sm flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.99] ${
-                addedAnimation ? "ring-4 ring-[#F6E3DF]" : ""
+              className={`disabled:opacity-50 disabled:cursor-not-allowed w-full py-3.5 px-6 rounded-2xl bg-[#111111] hover:bg-[#292929] text-white font-medium text-sm flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.99] ${
+                addedAnimation ? "ring-4 ring-[#E8DED2]" : ""
               }`}
             >
               <ShoppingBag className="w-4 h-4" />
@@ -265,16 +265,16 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
             <button
               onClick={handleBuyNow}
               disabled={outOfStock}
-              className="disabled:opacity-50 disabled:cursor-not-allowed w-full py-3.5 px-6 rounded-2xl bg-[#633D30] hover:bg-[#3D302B] text-[#FFF8F0] font-medium text-sm transition-all shadow-xs active:scale-[0.99]"
+              className="disabled:opacity-50 disabled:cursor-not-allowed w-full py-3.5 px-6 rounded-2xl bg-[#111111] hover:bg-[#171717] text-[#F8F5F0] font-medium text-sm transition-all shadow-xs active:scale-[0.99]"
             >
               Buy It Now
             </button>
           </div>
 
           {/* Rich Description */}
-          <div className="border-t border-[#E8D5C4] pt-6 space-y-2">
-            <h3 className="font-serif font-bold text-[#633D30] text-sm">Product Description</h3>
-            <div className="text-sm text-[#3D302B] leading-relaxed whitespace-pre-line">
+          <div className="border-t border-[#E5E5E5] pt-6 space-y-2">
+            <h3 className="font-serif font-bold text-[#111111] text-sm">Product Description</h3>
+            <div className="text-sm text-[#171717] leading-relaxed whitespace-pre-line">
               {product.description}
             </div>
           </div>
@@ -283,13 +283,13 @@ export function ProductDetailClient({ product, relatedProducts }: ProductDetailC
 
       {/* Related Products from same category */}
       {relatedProducts.length > 0 && (
-        <section className="pt-10 border-t border-[#E8D5C4] space-y-8">
+        <section className="pt-10 border-t border-[#E5E5E5] space-y-8">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B85C6A]">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#292929]">
                 Recommendations
               </span>
-              <h2 className="text-2xl font-serif font-bold text-[#633D30] mt-1">
+              <h2 className="text-2xl font-serif font-bold text-[#111111] mt-1">
                 You May Also Like
               </h2>
             </div>

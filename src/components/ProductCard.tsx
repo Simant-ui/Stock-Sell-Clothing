@@ -65,15 +65,15 @@ export function ProductCard({ product }: { product: ProductData }) {
 
   return (
     <div
-      className="group relative bg-[#FFFCF8] rounded-2xl overflow-hidden border border-[#E8D5C4] hover:border-[#C87980]/70 transition-all duration-300 hover:shadow-md flex flex-col"
+      className="group relative bg-[#FFFFFF] rounded-2xl overflow-hidden border border-[#E5E5E5] hover:border-[#111111]/70 transition-all duration-300 hover:shadow-md flex flex-col"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Image container */}
-      <Link href={`/product/${product.slug}`} className="relative aspect-[3/4] w-full overflow-hidden bg-[#F6E3DF]/50 block">
+      <Link href={`/product/${product.slug}`} className="relative aspect-[3/4] w-full overflow-hidden bg-[#E8DED2]/50 block">
         {/* Discount Badge */}
         {hasDiscount && (
-          <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#B85C6A] text-white shadow-xs">
+          <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#292929] text-white shadow-xs">
             {discountPercent}% OFF
           </span>
         )}
@@ -90,7 +90,7 @@ export function ProductCard({ product }: { product: ProductData }) {
         <div className="absolute inset-x-0 bottom-3 px-3 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
           <button
             onClick={handleQuickAdd}
-            className="w-full py-2.5 px-4 rounded-xl bg-[#FFFCF8]/95 hover:bg-[#C87980] hover:text-white text-[#633D30] font-medium text-xs shadow-sm backdrop-blur-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 border border-[#E8D5C4]"
+            className="w-full py-2.5 px-4 rounded-xl bg-[#FFFFFF]/95 hover:bg-[#111111] hover:text-white text-[#111111] font-medium text-xs shadow-sm backdrop-blur-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 border border-[#E5E5E5]"
           >
             <ShoppingBag className="w-4 h-4" />
             <span>Quick Add</span>
@@ -102,7 +102,7 @@ export function ProductCard({ product }: { product: ProductData }) {
       <div className="p-4 flex flex-col flex-1">
         {/* Category */}
         {product.category && (
-          <span className="text-[11px] font-medium uppercase tracking-wider text-[#B85C6A] mb-1">
+          <span className="text-[11px] font-medium uppercase tracking-wider text-[#292929] mb-1">
             {product.category.name}
           </span>
         )}
@@ -110,7 +110,7 @@ export function ProductCard({ product }: { product: ProductData }) {
         {/* Title */}
         <Link
           href={`/product/${product.slug}`}
-          className="font-serif text-sm font-medium text-[#633D30] hover:text-[#B85C6A] transition-colors line-clamp-1"
+          className="font-serif text-sm font-medium text-[#111111] hover:text-[#292929] transition-colors line-clamp-1"
         >
           {product.name}
         </Link>
@@ -119,11 +119,11 @@ export function ProductCard({ product }: { product: ProductData }) {
 
         {/* Pricing */}
         <div className="mt-auto pt-2 flex items-baseline gap-2">
-          <span className="text-base font-semibold text-[#B85C6A]">
+          <span className="text-base font-semibold text-[#292929]">
             Rs. {currentPrice.toLocaleString()}
           </span>
           {hasDiscount && (
-            <span className="text-xs text-[#7A635A] font-normal line-through decoration-[#C87980]">
+            <span className="text-xs text-[#666666] font-normal line-through decoration-[#111111]">
               Rs. {regularPrice.toLocaleString()}
             </span>
           )}

@@ -26,8 +26,8 @@ const EXIT_MS = 250;
 
 const STYLES: Record<ToastType, { icon: typeof Info; accent: string; bar: string; iconBg: string }> = {
   success: { icon: CheckCircle2, accent: "text-emerald-700", bar: "bg-emerald-600", iconBg: "bg-emerald-50" },
-  error: { icon: AlertCircle, accent: "text-[#B84A52]", bar: "bg-[#B84A52]", iconBg: "bg-[#F6E3DF]" },
-  info: { icon: Info, accent: "text-[#B85C6A]", bar: "bg-[#C87980]", iconBg: "bg-[#F6E3DF]" },
+  error: { icon: AlertCircle, accent: "text-[#B84A52]", bar: "bg-[#B84A52]", iconBg: "bg-[#E8DED2]" },
+  info: { icon: Info, accent: "text-[#292929]", bar: "bg-[#111111]", iconBg: "bg-[#E8DED2]" },
 };
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
@@ -82,18 +82,18 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             <div
               key={t.id}
               role={t.type === "error" ? "alert" : "status"}
-              className={`pointer-events-auto relative overflow-hidden flex items-start gap-3 rounded-2xl bg-[#FFFCF8] border border-[#E8D5C4] shadow-lg shadow-[#3D302B]/10 pl-4 pr-3 py-3.5 ${
+              className={`pointer-events-auto relative overflow-hidden flex items-start gap-3 rounded-2xl bg-[#FFFFFF] border border-[#E5E5E5] shadow-lg shadow-[#171717]/10 pl-4 pr-3 py-3.5 ${
                 t.leaving ? "toast-out" : "toast-in"
               }`}
             >
               <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${iconBg} ${accent}`}>
                 <Icon className="w-4 h-4" />
               </span>
-              <p className="flex-1 text-sm font-medium text-[#3D302B] pt-1 break-words">{t.message}</p>
+              <p className="flex-1 text-sm font-medium text-[#171717] pt-1 break-words">{t.message}</p>
               <button
                 onClick={() => dismiss(t.id)}
                 aria-label="Dismiss"
-                className="p-1 rounded-md text-[#7A635A] hover:text-[#633D30] hover:bg-[#F6E3DF] cursor-pointer"
+                className="p-1 rounded-md text-[#666666] hover:text-[#111111] hover:bg-[#E8DED2] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>

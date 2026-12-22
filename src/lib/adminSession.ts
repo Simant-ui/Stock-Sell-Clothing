@@ -1,8 +1,8 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
 
-export const SESSION_COOKIE_NAME = "jazzclothing_admin_session";
-const SESSION_SECRET = process.env.SESSION_SECRET || "jazzclothing-super-admin-secret-key-2026";
+export const SESSION_COOKIE_NAME = "stocksellclothing_admin_session";
+const SESSION_SECRET = process.env.SESSION_SECRET || "stocksellclothing-super-admin-secret-key-2026";
 
 export function signToken(email: string): string {
   const expiresAt = Date.now() + 7 * 24 * 60 * 60 * 1000; // 7 days

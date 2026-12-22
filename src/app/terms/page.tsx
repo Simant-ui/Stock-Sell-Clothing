@@ -1,9 +1,9 @@
 import { Breadcrumb } from "@/components/Breadcrumb";
 
-export const metadata = { title: "Terms & Conditions | Jazz Clothing" };
+export const metadata = { title: "Terms & Conditions | Stock Sell Clothing" };
 
 const sections = [
-  { title: "1. General", body: "By using the Jazz Clothing website and placing an order, you agree to these terms and conditions. We may update them from time to time, and the latest version is always available on this page." },
+  { title: "1. General", body: "By using the Stock Sell Clothing website and placing an order, you agree to these terms and conditions. We may update them from time to time, and the latest version is always available on this page." },
   { title: "2. Products & Pricing", body: "We make every effort to display product colors, images and prices accurately. Colors may vary slightly depending on your screen. All prices are in Nepalese Rupees (NPR) and may change without notice. Offers apply while stock lasts." },
   { title: "3. Orders", body: "An order is confirmed once we accept it. We may cancel an order due to stock unavailability, pricing errors or incomplete delivery details, in which case any payment made will be refunded." },
   { title: "4. Payment", body: "We accept Fonepay QR payments and Cash on Delivery. For Cash on Delivery, the full amount is payable when your order is delivered." },
@@ -18,14 +18,14 @@ export default function TermsPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <Breadcrumb items={[{ label: "Terms & Conditions" }]} />
       <div className="space-y-2">
-        <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#633D30]">Terms & Conditions</h1>
-        <p className="text-xs text-[#7A635A]">Please read these terms carefully before shopping with us.</p>
+        <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#111111]">Terms & Conditions</h1>
+        <p className="text-xs text-[#666666]">Please read these terms carefully before shopping with us.</p>
       </div>
-      <div className="bg-[#FFFCF8] rounded-3xl border border-[#E8D5C4] p-6 sm:p-8 space-y-6">
+      <div className="bg-[#FFFFFF] rounded-3xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
         {sections.map((s) => (
           <section key={s.title} className="space-y-1.5">
-            <h2 className="font-serif font-bold text-[#633D30]">{s.title}</h2>
-            <p className="text-sm text-[#3D302B] leading-relaxed">{s.body}</p>
+            <h2 className="font-serif font-bold text-[#111111]">{s.title}</h2>
+            <p className="text-sm text-[#171717] leading-relaxed">{s.body}</p>
           </section>
         ))}
       </div>

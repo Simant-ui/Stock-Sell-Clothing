@@ -66,11 +66,11 @@ export function ImageUploader({ value, onChange, label = "Image" }: ImageUploade
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-3">
-        <div className="w-20 h-24 rounded-xl border border-pink-200 bg-pink-50/40 overflow-hidden flex items-center justify-center shrink-0">
+        <div className="w-20 h-24 rounded-xl border border-[#E5E5E5] bg-[#F8F5F0]/40 overflow-hidden flex items-center justify-center shrink-0">
           {value ? (
             <img src={value} alt="" className="w-full h-full object-cover" />
           ) : (
-            <ImagePlus className="w-6 h-6 text-pink-300" />
+            <ImagePlus className="w-6 h-6 text-[#A89B8C]" />
           )}
         </div>
         <div className="flex flex-col gap-2">
@@ -78,7 +78,7 @@ export function ImageUploader({ value, onChange, label = "Image" }: ImageUploade
             type="button"
             disabled={uploading}
             onClick={() => inputRef.current?.click()}
-            className="px-3 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-600 border border-pink-200 text-xs font-bold flex items-center gap-1.5 disabled:opacity-60 cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-[#F8F5F0] hover:bg-[#E8DED2] text-[#111111] border border-[#E5E5E5] text-xs font-bold flex items-center gap-1.5 disabled:opacity-60 cursor-pointer"
           >
             {uploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
             {uploading ? "Uploading..." : value ? `Change ${label}` : `Upload ${label}`}

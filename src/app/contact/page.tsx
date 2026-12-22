@@ -7,7 +7,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 
 const emptyForm = { name: "", email: "", phone: "", subject: "", message: "" };
 const inputClass =
-  "w-full px-4 py-3 rounded-xl border border-[#E8D5C4] bg-[#FFFCF8] text-[#3D302B] text-sm focus:outline-none focus:ring-2 focus:ring-[#F6E3DF] focus:border-[#B85C6A]";
+  "w-full px-4 py-3 rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] text-[#171717] text-sm focus:outline-none focus:ring-2 focus:ring-[#E8DED2] focus:border-[#292929]";
 
 export default function ContactPage() {
   const [form, setForm] = useState(emptyForm);
@@ -45,31 +45,31 @@ export default function ContactPage() {
       <Breadcrumb items={[{ label: "Contact Us" }]} />
 
       <div className="space-y-2 text-center">
-        <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#633D30]">Contact Us</h1>
-        <p className="text-sm text-[#7A635A]">Questions about an order or a product? Send us a message.</p>
+        <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#111111]">Contact Us</h1>
+        <p className="text-sm text-[#666666]">Questions about an order or a product? Send us a message.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-        <div className="md:col-span-2 bg-[#FFFCF8] rounded-3xl border border-[#E8D5C4] p-6 space-y-5 h-fit">
-          <h2 className="font-serif font-bold text-[#633D30]">Get in Touch</h2>
-          <ul className="space-y-4 text-sm text-[#3D302B]">
-            <li className="flex items-center gap-3"><MapPin className="w-4 h-4 text-[#C87980] shrink-0" />Kathmandu, Nepal</li>
-            <li className="flex items-center gap-3"><Phone className="w-4 h-4 text-[#C87980] shrink-0" />+977 980-0000000</li>
-            <li className="flex items-center gap-3"><Mail className="w-4 h-4 text-[#C87980] shrink-0" />{SUPPORT_EMAIL}</li>
+        <div className="md:col-span-2 bg-[#FFFFFF] rounded-3xl border border-[#E5E5E5] p-6 space-y-5 h-fit">
+          <h2 className="font-serif font-bold text-[#111111]">Get in Touch</h2>
+          <ul className="space-y-4 text-sm text-[#171717]">
+            <li className="flex items-center gap-3"><MapPin className="w-4 h-4 text-[#111111] shrink-0" />Kathmandu, Nepal</li>
+            <li className="flex items-center gap-3"><Phone className="w-4 h-4 text-[#111111] shrink-0" />+977 980-0000000</li>
+            <li className="flex items-center gap-3"><Mail className="w-4 h-4 text-[#111111] shrink-0" />{SUPPORT_EMAIL}</li>
           </ul>
         </div>
 
-        <div className="md:col-span-3 bg-[#FFFCF8] rounded-3xl border border-[#E8D5C4] p-6 sm:p-8">
+        <div className="md:col-span-3 bg-[#FFFFFF] rounded-3xl border border-[#E5E5E5] p-6 sm:p-8">
           {sent ? (
             <div className="text-center space-y-3 py-10">
               <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto">
                 <CheckCircle className="w-7 h-7" />
               </div>
-              <h2 className="font-serif font-bold text-[#633D30] text-lg">Thank you for contacting us!</h2>
-              <p className="text-sm text-[#7A635A]">We have received your message and will get back to you shortly.</p>
+              <h2 className="font-serif font-bold text-[#111111] text-lg">Thank you for contacting us!</h2>
+              <p className="text-sm text-[#666666]">We have received your message and will get back to you shortly.</p>
               <button
                 onClick={() => setSent(false)}
-                className="text-xs font-semibold text-[#B85C6A] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[#292929] hover:underline cursor-pointer"
               >
                 Send another message
               </button>
@@ -78,33 +78,33 @@ export default function ContactPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#633D30] mb-1.5">Your Name *</label>
+                  <label className="block text-xs font-semibold text-[#111111] mb-1.5">Your Name *</label>
                   <input required value={form.name} onChange={update("name")} className={inputClass} />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#633D30] mb-1.5">Email *</label>
+                  <label className="block text-xs font-semibold text-[#111111] mb-1.5">Email *</label>
                   <input required type="email" value={form.email} onChange={update("email")} className={inputClass} />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#633D30] mb-1.5">Phone</label>
+                  <label className="block text-xs font-semibold text-[#111111] mb-1.5">Phone</label>
                   <input value={form.phone} onChange={update("phone")} className={inputClass} />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#633D30] mb-1.5">Subject *</label>
+                  <label className="block text-xs font-semibold text-[#111111] mb-1.5">Subject *</label>
                   <input required value={form.subject} onChange={update("subject")} className={inputClass} />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#633D30] mb-1.5">Message *</label>
+                <label className="block text-xs font-semibold text-[#111111] mb-1.5">Message *</label>
                 <textarea required rows={5} value={form.message} onChange={update("message")} className={inputClass} />
               </div>
               {error && <p className="text-xs text-[#B84A52]">{error}</p>}
               <button
                 type="submit"
                 disabled={sending}
-                className="px-6 py-3 rounded-xl bg-[#C87980] hover:bg-[#B85C6A] text-white font-medium text-sm flex items-center gap-2 disabled:opacity-70 cursor-pointer transition"
+                className="px-6 py-3 rounded-xl bg-[#111111] hover:bg-[#292929] text-white font-medium text-sm flex items-center gap-2 disabled:opacity-70 cursor-pointer transition"
               >
                 <Send className="w-4 h-4" />
                 <span>{sending ? "Sending..." : "Send Message"}</span>

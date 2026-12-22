@@ -18,9 +18,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     select: { name: true, description: true, colors: true },
   });
 
-  if (!product) return { title: "Product Not Found | Jazz Clothing", robots: { index: false } };
+  if (!product) return { title: "Product Not Found | Stock Sell Clothing", robots: { index: false } };
 
-  const title = `${product.name} | Jazz Clothing Ladies Couture`;
+  const title = `${product.name} | Stock Sell Clothing Ladies Couture`;
   const description = product.description.slice(0, 160);
   const images = productImages(product.colors).slice(0, 4);
 

@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FFF8F0;
-  --foreground: #3D302B;
-  --card: #FFFCF8;
-  --card-foreground: #3D302B;
-  --popover: #FFFCF8;
-  --popover-foreground: #3D302B;
-  --primary: #C87980;
-  --primary-hover: #B85C6A;
+  --background: #F8F5F0;
+  --foreground: #171717;
+  --card: #FFFFFF;
+  --card-foreground: #171717;
+  --popover: #FFFFFF;
+  --popover-foreground: #171717;
+  --primary: #111111;
+  --primary-hover: #292929;
   --primary-foreground: #FFFFFF;
-  --primary-light: #F6E3DF;
-  --primary-border: #E8D5C4;
-  --secondary: #F6E3DF;
-  --secondary-foreground: #633D30;
-  --muted: #F6E3DF;
-  --muted-foreground: #7A635A;
-  --accent: #B85C6A;
+  --primary-light: #E8DED2;
+  --primary-border: #E5E5E5;
+  --secondary: #E8DED2;
+  --secondary-foreground: #111111;
+  --muted: #E8DED2;
+  --muted-foreground: #666666;
+  --accent: #292929;
   --accent-foreground: #FFFFFF;
   --destructive: #B84A52;
   --destructive-foreground: #FFFFFF;
-  --border: #E8D5C4;
-  --input: #E8D5C4;
-  --ring: #C87980;
+  --border: #E5E5E5;
+  --input: #E5E5E5;
+  --ring: #111111;
   --radius: 0.85rem;
 }
 
@@ -41,14 +41,14 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --color-dusty-rose: #C87980;
-  --color-muted-rose: #B85C6A;
-  --color-cream: #FFF8F0;
-  --color-blush: #F6E3DF;
-  --color-chocolate: #633D30;
-  --color-warm-beige: #E8D5C4;
-  --color-body-text: #3D302B;
-  --color-soft-white: #FFFCF8;
+  --color-dusty-rose: #111111;
+  --color-muted-rose: #292929;
+  --color-cream: #F8F5F0;
+  --color-blush: #E8DED2;
+  --color-chocolate: #111111;
+  --color-warm-beige: #E5E5E5;
+  --color-body-text: #171717;
+  --color-soft-white: #FFFFFF;
   --font-sans: var(--font-poppins);
   --font-serif: var(--font-playfair);
   --font-script: var(--font-great-vibes);
@@ -63,16 +63,16 @@ body {
 
 /* Vintage boutique header & card surfaces */
 .glass-header {
-  background: rgba(255, 248, 240, 0.94);
+  background: rgba(248, 245, 240, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(232, 213, 196, 0.85);
+  border-bottom: 1px solid rgba(229, 229, 229, 0.9);
 }
 
 .glass-card {
-  background: rgba(255, 252, 248, 0.95);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(232, 213, 196, 0.9);
+  border: 1px solid rgba(229, 229, 229, 0.9);
 }
 
 /* Shimmer animations */
@@ -91,14 +91,14 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FFF8F0;
+  background: #F8F5F0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C87980;
+  background: #111111;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #B85C6A;
+  background: #292929;
 }
 
 /* Toasts */

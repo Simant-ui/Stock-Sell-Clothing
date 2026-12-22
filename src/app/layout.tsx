@@ -28,7 +28,7 @@ const greatVibes = Great_Vibes({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Jazz Clothing | Exclusive Ladies Fashion & Dresses Nepal",
+  title: "Stock Sell Clothing | Exclusive Ladies Fashion & Dresses Nepal",
   description: SITE_DESCRIPTION,
   keywords: [
     "ladies fashion Nepal",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     "co-ord sets",
     "tops and blouses",
     "online clothing store Nepal",
-    "Jazz Clothing",
+    "Stock Sell Clothing",
   ],
   applicationName: SITE_NAME,
   alternates: { canonical: "/" },
@@ -50,12 +50,12 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "en_NP",
     url: "/",
-    title: "Jazz Clothing | Exclusive Ladies Fashion & Dresses Nepal",
+    title: "Stock Sell Clothing | Exclusive Ladies Fashion & Dresses Nepal",
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jazz Clothing | Exclusive Ladies Fashion & Dresses Nepal",
+    title: "Stock Sell Clothing | Exclusive Ladies Fashion & Dresses Nepal",
     description: SITE_DESCRIPTION,
   },
 };
@@ -83,7 +83,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans bg-[#FFF8F0] text-[#3D302B] selection:bg-[#F6E3DF] selection:text-[#B85C6A] antialiased">
+      <body className="min-h-full flex flex-col font-sans bg-[#F8F5F0] text-[#171717] selection:bg-[#E8DED2] selection:text-[#292929] antialiased">
         <ToastProvider>
         <CartProvider>
           <SiteChrome>

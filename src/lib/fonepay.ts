@@ -6,7 +6,7 @@ const FONEPAY_GENERATE_URL =
 const FONEPAY_CHECK_URL =
   "https://merchantapi.fonepay.com/api/merchant/merchantDetailsForThirdParty/thirdPartyDynamicQrGetStatus";
 
-const SECRET = process.env.SESSION_SECRET || "jazzclothing-super-admin-secret-key-2026";
+const SECRET = process.env.SESSION_SECRET || "stocksellclothing-super-admin-secret-key-2026";
 const TOKEN_TTL_MS = 30 * 60 * 1000;
 const PAID_STATUSES = ["success", "completed", "paid"];
 
@@ -81,8 +81,8 @@ export async function requestFonepayDynamicQr(params: {
 
   if (!creds) {
     if (!sandboxAllowed()) throw new Error("Fonepay is not configured");
-    const qrString = `00020101021226580010np.fonepay0112JAZZCLOTH015204549953035245405${amountStr}5802NP5908JAZZCLOT6009KATHMANDU62190115${prn.slice(0, 15)}6304ABCD`;
-    return { qrString, websocketUrl: null, prn, paymentToken: signPaymentToken(prn, params.amount), merchantCode: "JAZZCLOTH01", isSimulated: true };
+    const qrString = `00020101021226580010np.fonepay0112STOCKSEL015204549953035245405${amountStr}5802NP5908STOCKSEL6009KATHMANDU62190115${prn.slice(0, 15)}6304ABCD`;
+    return { qrString, websocketUrl: null, prn, paymentToken: signPaymentToken(prn, params.amount), merchantCode: "STOCKSEL01", isSimulated: true };
   }
 
   const { qrString, websocketUrl } = await generateQrWithCreds(creds, prn, amountStr, params.remarks);
@@ -98,7 +98,7 @@ export async function requestFonepayDynamicQr(params: {
 
 /** Calls Fonepay's QR generation API. Throws Error(<Fonepay's message>) on any failure. */
 async function generateQrWithCreds(creds: FonepayCreds, prn: string, amountStr: string, remarks?: string) {
-  const remarks1 = (remarks || "Jazz Clothing Order").trim().slice(0, 25) || "Jazz Clothing Order";
+  const remarks1 = (remarks || "Stock Sell Clothing Order").trim().slice(0, 25) || "Stock Sell Clothing Order";
   const remarks2 = "via QR";
   const dataValidation = generateHMAC(
     creds.apiKey,
